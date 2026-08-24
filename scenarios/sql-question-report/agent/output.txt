@@ -1,0 +1,85 @@
+
+──────────────────────────────────────────────────────────────
+TURN 1  What were total sales by region in 2024?
+──────────────────────────────────────────────────────────────
+  paused on tool call: run_sql
+      SELECT region, ROUND(SUM(amount), 2) AS total
+      FROM orders WHERE order_date LIKE '2024%'
+      GROUP BY region ORDER BY total DESC
+  next node while paused: ('HumanInTheLoopMiddleware.after_model',)
+  messages durable so far: 2
+  final message: Answer: region | total
+
+──────────────────────────────────────────────────────────────
+TURN 2  Which product earned the most revenue?
+──────────────────────────────────────────────────────────────
+  paused on tool call: run_sql
+      SELECT product, ROUND(SUM(amount), 2) AS revenue
+      FROM orders GROUP BY product ORDER BY revenue DESC LIMIT 1
+  next node while paused: ('HumanInTheLoopMiddleware.after_model',)
+  messages durable so far: 6
+  human EDITS the SQL before approving
+  final message: Answer: product | revenue
+
+──────────────────────────────────────────────────────────────
+TURN 3  How many orders shipped late?
+──────────────────────────────────────────────────────────────
+  paused on tool call: run_sql
+      SELECT COUNT(*) AS late_orders
+      FROM orders WHERE ship_days > promised_days
+  next node while paused: ('HumanInTheLoopMiddleware.after_model',)
+  messages durable so far: 10
+  final message: Answer: late_orders
+
+──────────────────────────────────────────────────────────────
+REPORT
+──────────────────────────────────────────────────────────────
+==============================================================
+SALES QUESTION REPORT
+==============================================================
+
+[1] What were total sales by region in 2024?
+
+    | SELECT region, ROUND(SUM(amount), 2) AS total
+    | FROM orders WHERE order_date LIKE '2024%'
+    | GROUP BY region ORDER BY total DESC
+
+    region | total
+    west | 10900.0
+    east | 7750.0
+    north | 6740.0
+
+[2] Which product earned the most revenue?
+
+    | SELECT product, ROUND(SUM(amount), 2) AS revenue
+    | FROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1
+
+    product | revenue
+    doohickey | 13800.0
+
+[3] How many orders shipped late?
+
+    | SELECT COUNT(*) AS late_orders
+    | FROM orders WHERE ship_days > promised_days
+
+    late_orders
+    4
+
+==============================================================
+3 question(s) answered.
+
+──────────────────────────────────────────────────────────────
+CHECKPOINT HISTORY (newest first)
+──────────────────────────────────────────────────────────────
+  21 checkpoints on thread 'analyst-session-1'
+    step  19  loop    next=<end>      messages=12  id=800dd147
+    step  18  loop    next=HumanInTheLoopMiddleware.after_model messages=12  id=c4cbe419
+    step  17  loop    next=model      messages=11  id=3f295834
+    step  16  loop    next=tools      messages=10  id=76f3c565
+    step  15  loop    next=HumanInTheLoopMiddleware.after_model messages=10  id=c8cd2bcc
+    step  14  loop    next=model      messages=9  id=f1f679b7
+    step  13  input   next=__start__  messages=8  id=1458a5a9
+    step  12  loop    next=<end>      messages=8  id=cb632d4e
+    ... 13 older checkpoints not shown
+
+  checkpoints persisted at /Users/timlee/myrepos/all-about-checkpointers-langchain/scenarios/sql-question-report/_run/agent-checkpoints.db

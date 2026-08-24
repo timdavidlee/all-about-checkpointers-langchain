@@ -1,0 +1,88 @@
+
+──────────────────────────────────────────────────────────────
+TURN 1  What were total sales by region in 2024?
+──────────────────────────────────────────────────────────────
+  paused at review gate, draft SQL:
+      SELECT region, ROUND(SUM(amount), 2) AS total
+      FROM orders WHERE order_date LIKE '2024%'
+      GROUP BY region ORDER BY total DESC
+  next node while paused: ('review',)
+  turns durable so far:   0
+  executed, 3 row(s): [['west', 10900.0], ['east', 7750.0], ['north', 6740.0]]
+
+──────────────────────────────────────────────────────────────
+TURN 2  Which product earned the most revenue?
+──────────────────────────────────────────────────────────────
+  paused at review gate, draft SQL:
+      SELECT product, ROUND(SUM(amount), 2) AS revenue
+      FROM orders GROUP BY product ORDER BY revenue DESC LIMIT 1
+  next node while paused: ('review',)
+  turns durable so far:   1
+  human EDITS the SQL before approving
+  executed, 1 row(s): [['doohickey', 13800.0]]
+
+──────────────────────────────────────────────────────────────
+TURN 3  How many orders shipped late?
+──────────────────────────────────────────────────────────────
+  paused at review gate, draft SQL:
+      SELECT COUNT(*) AS late_orders
+      FROM orders WHERE ship_days > promised_days
+  next node while paused: ('review',)
+  turns durable so far:   2
+  executed, 1 row(s): [[4]]
+
+──────────────────────────────────────────────────────────────
+REPORT TURN
+──────────────────────────────────────────────────────────────
+==============================================================
+SALES QUESTION REPORT
+==============================================================
+
+[1] What were total sales by region in 2024?
+
+    | SELECT region, ROUND(SUM(amount), 2) AS total
+    | FROM orders WHERE order_date LIKE '2024%'
+    | GROUP BY region ORDER BY total DESC
+
+    region  total  
+    ---------------
+    west    10900.0
+    east    7750.0 
+    north   6740.0 
+
+[2] Which product earned the most revenue?
+
+    | SELECT product, ROUND(SUM(amount), 2) AS revenue
+    | FROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1
+
+    product    revenue
+    ------------------
+    doohickey  13800.0
+
+[3] How many orders shipped late?
+
+    | SELECT COUNT(*) AS late_orders
+    | FROM orders WHERE ship_days > promised_days
+
+    late_orders
+    -----------
+    4          
+
+==============================================================
+3 question(s) answered.
+
+──────────────────────────────────────────────────────────────
+CHECKPOINT HISTORY (newest first)
+──────────────────────────────────────────────────────────────
+  21 checkpoints on thread 'analyst-session-1'
+    step  19  loop    next=<end>    turns=3  id=cd577070
+    step  18  loop    next=report   turns=3  id=cdee4265
+    step  17  input   next=__start__ turns=3  id=11a2f2c2
+    step  16  loop    next=<end>    turns=3  id=435701e1
+    step  15  loop    next=record   turns=2  id=8dae1ce1
+    step  14  loop    next=execute  turns=2  id=b978841b
+    step  13  loop    next=review   turns=2  id=ac46aeb8
+    step  12  loop    next=plan     turns=2  id=14d8e0ea
+    ... 13 older checkpoints not shown
+
+  checkpoints persisted at /Users/timlee/myrepos/all-about-checkpointers-langchain/scenarios/sql-question-report/_run/dag-checkpoints.db

@@ -1,0 +1,73 @@
+three turns, one thread, three ways of remembering
+   T1  What were total sales by region in 2024?
+   T2  What about just the west?
+   T3  And which products there?
+
+A. stateless DAG — plans from the current question alone
+   T1  SELECT region, ROUND(SUM(amount), 2) AS total
+         FROM orders WHERE order_date LIKE '2024%'
+         GROUP BY region ORDER BY total DESC
+       -> 4 row(s)
+   T2  SELECT 'no plan for that question' AS answer
+       -> 1 row(s)   ** referent lost — no keyword matched **
+   T3  SELECT product, ROUND(SUM(amount), 2) AS revenue
+         FROM orders GROUP BY product ORDER BY revenue DESC LIMIT 1
+       -> 1 row(s)   ** answered globally: 'there' dropped **
+
+B. transcript agent — resolves by replaying the message list
+   T1  SELECT region AS grouped, ROUND(SUM(amount), 2) AS total
+         FROM orders
+         WHERE order_date LIKE '2024%'
+         GROUP BY region ORDER BY total DESC
+       -> 4 row(s)
+   T2  SELECT region AS grouped, ROUND(SUM(amount), 2) AS total
+         FROM orders
+         WHERE region = 'west' AND order_date LIKE '2024%'
+         GROUP BY region ORDER BY total DESC
+       -> 1 row(s)
+   T3  SELECT product AS grouped, ROUND(SUM(amount), 2) AS total
+         FROM orders
+         WHERE region = 'west' AND order_date LIKE '2024%'
+         GROUP BY product ORDER BY total DESC
+       -> 5 row(s)
+
+C. slot DAG — resolves by merging over a `focus` channel
+   T1  SELECT region AS grouped, ROUND(SUM(amount), 2) AS total
+         FROM orders
+         WHERE order_date LIKE '2024%'
+         GROUP BY region ORDER BY total DESC
+       -> 4 row(s)
+       stated=dimension,metric,year  inherited=-
+   T2  SELECT region AS grouped, ROUND(SUM(amount), 2) AS total
+         FROM orders
+         WHERE region = 'west' AND order_date LIKE '2024%'
+         GROUP BY region ORDER BY total DESC
+       -> 1 row(s)
+       stated=region  inherited=metric,dimension,year
+   T3  SELECT product AS grouped, ROUND(SUM(amount), 2) AS total
+         FROM orders
+         WHERE region = 'west' AND order_date LIKE '2024%'
+         GROUP BY product ORDER BY total DESC
+       -> 5 row(s)
+       stated=dimension  inherited=metric,region,year
+
+cost of three turns
+   variant               T3 correct  ckpts  serialized   per turn
+   A stateless DAG               no     18     42.2 KB    14.1 KB
+   B transcript agent           yes     15     41.6 KB    13.9 KB
+   C slot DAG                   yes     18     36.4 KB    12.1 KB
+   A carries the review gate — two extra supersteps per turn. Its byte count
+   is not comparable; its answer is the point.
+
+same conversation, extended by cycling the follow-ups
+   turns    B total    B/turn    C total    C/turn   ratio
+       3    41.6 KB   13.8 KB    36.5 KB   12.2 KB    1.1x
+       6   137.3 KB   22.9 KB    88.2 KB   14.7 KB    1.6x
+      12   489.2 KB   40.8 KB   225.7 KB   18.8 KB    2.2x
+      24     1.8 MB   76.4 KB   635.5 KB   26.5 KB    2.9x
+   Both climb. Every checkpoint rewrites whatever channel accumulates, so turn
+   N pays for turns 1..N again — B rewrites the whole transcript, C rewrites
+   `digest`, one small row per turn. Cap `digest` at the last few and C goes
+   flat. Trimming a message list throws away the referents it exists to hold.
+
+   artifacts in _run/conversation

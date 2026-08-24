@@ -1,0 +1,2712 @@
+{
+  "checkpoint_count": 21,
+  "checkpoints": [
+    {
+      "checkpoint": {
+        "channel_values": {
+          "__start__": {
+            "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+            "question": "What were total sales by region in 2024?"
+          }
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000001.0.7658095231473658"
+        },
+        "id": "1f19f57a-d90a-619a-bfff-7862417bedf2",
+        "ts": "2026-08-24T01:03:54.810405+00:00",
+        "updated_channels": [
+          "__start__"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {}
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d90a-619a-bfff-7862417bedf2",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "input",
+        "step": -1
+      },
+      "parent_config": null,
+      "pending_writes": [
+        {
+          "channel": "question",
+          "task_id": "4d5201b8-15dd-df8b-1860-91b3a7587ea9",
+          "value": "What were total sales by region in 2024?"
+        },
+        {
+          "channel": "db_path",
+          "task_id": "4d5201b8-15dd-df8b-1860-91b3a7587ea9",
+          "value": "<repo>/scenarios/sql-question-report/_run/sales.db"
+        },
+        {
+          "channel": "branch:to:plan",
+          "task_id": "4d5201b8-15dd-df8b-1860-91b3a7587ea9",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:plan": null,
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "What were total sales by region in 2024?"
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.8775777338566445",
+          "branch:to:plan": "00000000000000000000000000000002.0.8775777338566445",
+          "db_path": "00000000000000000000000000000002.0.8775777338566445",
+          "question": "00000000000000000000000000000002.0.8775777338566445"
+        },
+        "id": "1f19f57a-d90b-63ba-8000-74b588f825dc",
+        "ts": "2026-08-24T01:03:54.810868+00:00",
+        "updated_channels": [
+          "branch:to:plan",
+          "db_path",
+          "question"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.7658095231473658"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d90b-63ba-8000-74b588f825dc",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 0
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d90a-619a-bfff-7862417bedf2",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "sql",
+          "task_id": "1f644a2d-be46-30c9-f9e9-e38bc848f742",
+          "value": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+        },
+        {
+          "channel": "branch:to:review",
+          "task_id": "1f644a2d-be46-30c9-f9e9-e38bc848f742",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:review": null,
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "What were total sales by region in 2024?",
+          "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.8775777338566445",
+          "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+          "branch:to:review": "00000000000000000000000000000003.0.10448481191883985",
+          "db_path": "00000000000000000000000000000002.0.8775777338566445",
+          "question": "00000000000000000000000000000002.0.8775777338566445",
+          "sql": "00000000000000000000000000000003.0.10448481191883985"
+        },
+        "id": "1f19f57a-d90c-60e4-8001-0734735eb304",
+        "ts": "2026-08-24T01:03:54.811207+00:00",
+        "updated_channels": [
+          "branch:to:review",
+          "sql"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.7658095231473658"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000002.0.8775777338566445"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d90c-60e4-8001-0734735eb304",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 1
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d90b-63ba-8000-74b588f825dc",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "__resume__",
+          "task_id": "00000000-0000-0000-0000-000000000000",
+          "value": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+        },
+        {
+          "channel": "__resume__",
+          "task_id": "7a40b274-ba8c-edf2-9eae-385f96d981f1",
+          "value": [
+            "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+          ]
+        },
+        {
+          "channel": "__interrupt__",
+          "task_id": "7a40b274-ba8c-edf2-9eae-385f96d981f1",
+          "value": [
+            {
+              "id": "96f86a754b780215a884c21fdabf0514",
+              "value": {
+                "draft_sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC",
+                "question": "What were total sales by region in 2024?"
+              }
+            }
+          ]
+        },
+        {
+          "channel": "sql",
+          "task_id": "7a40b274-ba8c-edf2-9eae-385f96d981f1",
+          "value": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+        },
+        {
+          "channel": "branch:to:execute",
+          "task_id": "7a40b274-ba8c-edf2-9eae-385f96d981f1",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:execute": null,
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "What were total sales by region in 2024?",
+          "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.8775777338566445",
+          "branch:to:execute": "00000000000000000000000000000004.0.8644309320461907",
+          "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+          "branch:to:review": "00000000000000000000000000000004.0.8644309320461907",
+          "db_path": "00000000000000000000000000000002.0.8775777338566445",
+          "question": "00000000000000000000000000000002.0.8775777338566445",
+          "sql": "00000000000000000000000000000004.0.8644309320461907"
+        },
+        "id": "1f19f57a-d90f-6d20-8002-ddbf6c78dfa6",
+        "ts": "2026-08-24T01:03:54.812748+00:00",
+        "updated_channels": [
+          "branch:to:execute",
+          "sql"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000002.0.8775777338566445",
+            "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985",
+            "db_path": "00000000000000000000000000000002.0.8775777338566445",
+            "question": "00000000000000000000000000000002.0.8775777338566445",
+            "sql": "00000000000000000000000000000003.0.10448481191883985"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.7658095231473658"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000002.0.8775777338566445"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d90f-6d20-8002-ddbf6c78dfa6",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 2
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d90c-60e4-8001-0734735eb304",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "columns",
+          "task_id": "62fa3b9f-ccff-54da-6cdc-0f59daae2814",
+          "value": [
+            "region",
+            "total"
+          ]
+        },
+        {
+          "channel": "rows",
+          "task_id": "62fa3b9f-ccff-54da-6cdc-0f59daae2814",
+          "value": [
+            [
+              "west",
+              10900.0
+            ],
+            [
+              "east",
+              7750.0
+            ],
+            [
+              "north",
+              6740.0
+            ]
+          ]
+        },
+        {
+          "channel": "branch:to:record",
+          "task_id": "62fa3b9f-ccff-54da-6cdc-0f59daae2814",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:record": null,
+          "columns": [
+            "region",
+            "total"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "What were total sales by region in 2024?",
+          "rows": [
+            [
+              "west",
+              10900.0
+            ],
+            [
+              "east",
+              7750.0
+            ],
+            [
+              "north",
+              6740.0
+            ]
+          ],
+          "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.8775777338566445",
+          "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+          "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+          "branch:to:record": "00000000000000000000000000000005.0.3006505945539353",
+          "branch:to:review": "00000000000000000000000000000004.0.8644309320461907",
+          "columns": "00000000000000000000000000000005.0.3006505945539353",
+          "db_path": "00000000000000000000000000000002.0.8775777338566445",
+          "question": "00000000000000000000000000000002.0.8775777338566445",
+          "rows": "00000000000000000000000000000005.0.3006505945539353",
+          "sql": "00000000000000000000000000000004.0.8644309320461907"
+        },
+        "id": "1f19f57a-d910-6c02-8003-f22486e7c004",
+        "ts": "2026-08-24T01:03:54.813129+00:00",
+        "updated_channels": [
+          "branch:to:record",
+          "columns",
+          "rows"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000002.0.8775777338566445",
+            "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985",
+            "db_path": "00000000000000000000000000000002.0.8775777338566445",
+            "question": "00000000000000000000000000000002.0.8775777338566445",
+            "sql": "00000000000000000000000000000003.0.10448481191883985"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.7658095231473658"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000004.0.8644309320461907"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000002.0.8775777338566445"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d910-6c02-8003-f22486e7c004",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 3
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d90f-6d20-8002-ddbf6c78dfa6",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "turns",
+          "task_id": "c6762a72-c7fc-eec1-f4b8-3af71fcbf055",
+          "value": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "columns": [
+            "region",
+            "total"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "What were total sales by region in 2024?",
+          "rows": [
+            [
+              "west",
+              10900.0
+            ],
+            [
+              "east",
+              7750.0
+            ],
+            [
+              "north",
+              6740.0
+            ]
+          ],
+          "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.8775777338566445",
+          "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+          "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+          "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+          "branch:to:review": "00000000000000000000000000000004.0.8644309320461907",
+          "columns": "00000000000000000000000000000005.0.3006505945539353",
+          "db_path": "00000000000000000000000000000002.0.8775777338566445",
+          "question": "00000000000000000000000000000002.0.8775777338566445",
+          "rows": "00000000000000000000000000000005.0.3006505945539353",
+          "sql": "00000000000000000000000000000004.0.8644309320461907",
+          "turns": "00000000000000000000000000000006.0.10308426850997598"
+        },
+        "id": "1f19f57a-d911-63f0-8004-3eed4a6a4632",
+        "ts": "2026-08-24T01:03:54.813331+00:00",
+        "updated_channels": [
+          "turns"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000002.0.8775777338566445",
+            "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985",
+            "db_path": "00000000000000000000000000000002.0.8775777338566445",
+            "question": "00000000000000000000000000000002.0.8775777338566445",
+            "sql": "00000000000000000000000000000003.0.10448481191883985"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.7658095231473658"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000004.0.8644309320461907"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000002.0.8775777338566445"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000005.0.3006505945539353"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d911-63f0-8004-3eed4a6a4632",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 4
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d910-6c02-8003-f22486e7c004",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "__start__": {
+            "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+            "question": "Which product earned the most revenue?"
+          },
+          "columns": [
+            "region",
+            "total"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "What were total sales by region in 2024?",
+          "rows": [
+            [
+              "west",
+              10900.0
+            ],
+            [
+              "east",
+              7750.0
+            ],
+            [
+              "north",
+              6740.0
+            ]
+          ],
+          "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000007.0.391243245830285",
+          "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+          "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+          "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+          "branch:to:review": "00000000000000000000000000000004.0.8644309320461907",
+          "columns": "00000000000000000000000000000005.0.3006505945539353",
+          "db_path": "00000000000000000000000000000002.0.8775777338566445",
+          "question": "00000000000000000000000000000002.0.8775777338566445",
+          "rows": "00000000000000000000000000000005.0.3006505945539353",
+          "sql": "00000000000000000000000000000004.0.8644309320461907",
+          "turns": "00000000000000000000000000000006.0.10308426850997598"
+        },
+        "id": "1f19f57a-d913-624a-8005-ec929ca5f57f",
+        "ts": "2026-08-24T01:03:54.814109+00:00",
+        "updated_channels": [
+          "__start__"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000002.0.8775777338566445",
+            "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985",
+            "db_path": "00000000000000000000000000000002.0.8775777338566445",
+            "question": "00000000000000000000000000000002.0.8775777338566445",
+            "sql": "00000000000000000000000000000003.0.10448481191883985"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.7658095231473658"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000004.0.8644309320461907"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000002.0.8775777338566445"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000005.0.3006505945539353"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d913-624a-8005-ec929ca5f57f",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "input",
+        "step": 5
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d911-63f0-8004-3eed4a6a4632",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "question",
+          "task_id": "87b00499-430a-c0ea-cfac-a6f5a36d5bf5",
+          "value": "Which product earned the most revenue?"
+        },
+        {
+          "channel": "db_path",
+          "task_id": "87b00499-430a-c0ea-cfac-a6f5a36d5bf5",
+          "value": "<repo>/scenarios/sql-question-report/_run/sales.db"
+        },
+        {
+          "channel": "branch:to:plan",
+          "task_id": "87b00499-430a-c0ea-cfac-a6f5a36d5bf5",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:plan": null,
+          "columns": [
+            "region",
+            "total"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "Which product earned the most revenue?",
+          "rows": [
+            [
+              "west",
+              10900.0
+            ],
+            [
+              "east",
+              7750.0
+            ],
+            [
+              "north",
+              6740.0
+            ]
+          ],
+          "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.4703249837960197",
+          "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+          "branch:to:plan": "00000000000000000000000000000008.0.4703249837960197",
+          "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+          "branch:to:review": "00000000000000000000000000000004.0.8644309320461907",
+          "columns": "00000000000000000000000000000005.0.3006505945539353",
+          "db_path": "00000000000000000000000000000008.0.4703249837960197",
+          "question": "00000000000000000000000000000008.0.4703249837960197",
+          "rows": "00000000000000000000000000000005.0.3006505945539353",
+          "sql": "00000000000000000000000000000004.0.8644309320461907",
+          "turns": "00000000000000000000000000000006.0.10308426850997598"
+        },
+        "id": "1f19f57a-d913-6bb4-8006-32b2ad269de5",
+        "ts": "2026-08-24T01:03:54.814350+00:00",
+        "updated_channels": [
+          "branch:to:plan",
+          "db_path",
+          "question"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000002.0.8775777338566445",
+            "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985",
+            "db_path": "00000000000000000000000000000002.0.8775777338566445",
+            "question": "00000000000000000000000000000002.0.8775777338566445",
+            "sql": "00000000000000000000000000000003.0.10448481191883985"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.391243245830285"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000004.0.8644309320461907"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000002.0.8775777338566445"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000005.0.3006505945539353"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d913-6bb4-8006-32b2ad269de5",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 6
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d913-624a-8005-ec929ca5f57f",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "sql",
+          "task_id": "9afaa5c1-1390-90af-0ba4-78dfdb4eed58",
+          "value": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC LIMIT 1"
+        },
+        {
+          "channel": "branch:to:review",
+          "task_id": "9afaa5c1-1390-90af-0ba4-78dfdb4eed58",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:review": null,
+          "columns": [
+            "region",
+            "total"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "Which product earned the most revenue?",
+          "rows": [
+            [
+              "west",
+              10900.0
+            ],
+            [
+              "east",
+              7750.0
+            ],
+            [
+              "north",
+              6740.0
+            ]
+          ],
+          "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC LIMIT 1",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.4703249837960197",
+          "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+          "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+          "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+          "branch:to:review": "00000000000000000000000000000009.0.8310051807270975",
+          "columns": "00000000000000000000000000000005.0.3006505945539353",
+          "db_path": "00000000000000000000000000000008.0.4703249837960197",
+          "question": "00000000000000000000000000000008.0.4703249837960197",
+          "rows": "00000000000000000000000000000005.0.3006505945539353",
+          "sql": "00000000000000000000000000000009.0.8310051807270975",
+          "turns": "00000000000000000000000000000006.0.10308426850997598"
+        },
+        "id": "1f19f57a-d914-63c0-8007-2422fb137d1c",
+        "ts": "2026-08-24T01:03:54.814557+00:00",
+        "updated_channels": [
+          "branch:to:review",
+          "sql"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000002.0.8775777338566445",
+            "branch:to:plan": "00000000000000000000000000000003.0.10448481191883985",
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985",
+            "db_path": "00000000000000000000000000000002.0.8775777338566445",
+            "question": "00000000000000000000000000000002.0.8775777338566445",
+            "sql": "00000000000000000000000000000003.0.10448481191883985"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.391243245830285"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000004.0.8644309320461907"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000008.0.4703249837960197"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000005.0.3006505945539353"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000003.0.10448481191883985"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d914-63c0-8007-2422fb137d1c",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 7
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d913-6bb4-8006-32b2ad269de5",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "__resume__",
+          "task_id": "00000000-0000-0000-0000-000000000000",
+          "value": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+        },
+        {
+          "channel": "__resume__",
+          "task_id": "a7cb15aa-4986-f7e5-98e2-2a341a3a49a0",
+          "value": [
+            "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+          ]
+        },
+        {
+          "channel": "__interrupt__",
+          "task_id": "a7cb15aa-4986-f7e5-98e2-2a341a3a49a0",
+          "value": [
+            {
+              "id": "6fa18333006e40a0c293225a39da255a",
+              "value": {
+                "draft_sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC LIMIT 1",
+                "question": "Which product earned the most revenue?"
+              }
+            }
+          ]
+        },
+        {
+          "channel": "sql",
+          "task_id": "a7cb15aa-4986-f7e5-98e2-2a341a3a49a0",
+          "value": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+        },
+        {
+          "channel": "branch:to:execute",
+          "task_id": "a7cb15aa-4986-f7e5-98e2-2a341a3a49a0",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:execute": null,
+          "columns": [
+            "region",
+            "total"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "Which product earned the most revenue?",
+          "rows": [
+            [
+              "west",
+              10900.0
+            ],
+            [
+              "east",
+              7750.0
+            ],
+            [
+              "north",
+              6740.0
+            ]
+          ],
+          "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.4703249837960197",
+          "branch:to:execute": "00000000000000000000000000000010.0.4950873070946852",
+          "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+          "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+          "branch:to:review": "00000000000000000000000000000010.0.4950873070946852",
+          "columns": "00000000000000000000000000000005.0.3006505945539353",
+          "db_path": "00000000000000000000000000000008.0.4703249837960197",
+          "question": "00000000000000000000000000000008.0.4703249837960197",
+          "rows": "00000000000000000000000000000005.0.3006505945539353",
+          "sql": "00000000000000000000000000000010.0.4950873070946852",
+          "turns": "00000000000000000000000000000006.0.10308426850997598"
+        },
+        "id": "1f19f57a-d917-693a-8008-db2a6f8a5ed0",
+        "ts": "2026-08-24T01:03:54.815922+00:00",
+        "updated_channels": [
+          "branch:to:execute",
+          "sql"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000008.0.4703249837960197",
+            "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+            "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+            "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975",
+            "columns": "00000000000000000000000000000005.0.3006505945539353",
+            "db_path": "00000000000000000000000000000008.0.4703249837960197",
+            "question": "00000000000000000000000000000008.0.4703249837960197",
+            "rows": "00000000000000000000000000000005.0.3006505945539353",
+            "sql": "00000000000000000000000000000009.0.8310051807270975",
+            "turns": "00000000000000000000000000000006.0.10308426850997598"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.391243245830285"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000004.0.8644309320461907"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000008.0.4703249837960197"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000005.0.3006505945539353"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d917-693a-8008-db2a6f8a5ed0",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 8
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d914-63c0-8007-2422fb137d1c",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "columns",
+          "task_id": "84700e7e-c6f4-5ba1-8510-5fa324ddb0bc",
+          "value": [
+            "product",
+            "revenue"
+          ]
+        },
+        {
+          "channel": "rows",
+          "task_id": "84700e7e-c6f4-5ba1-8510-5fa324ddb0bc",
+          "value": [
+            [
+              "doohickey",
+              13800.0
+            ]
+          ]
+        },
+        {
+          "channel": "branch:to:record",
+          "task_id": "84700e7e-c6f4-5ba1-8510-5fa324ddb0bc",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:record": null,
+          "columns": [
+            "product",
+            "revenue"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "Which product earned the most revenue?",
+          "rows": [
+            [
+              "doohickey",
+              13800.0
+            ]
+          ],
+          "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.4703249837960197",
+          "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+          "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+          "branch:to:record": "00000000000000000000000000000011.0.8065592399399446",
+          "branch:to:review": "00000000000000000000000000000010.0.4950873070946852",
+          "columns": "00000000000000000000000000000011.0.8065592399399446",
+          "db_path": "00000000000000000000000000000008.0.4703249837960197",
+          "question": "00000000000000000000000000000008.0.4703249837960197",
+          "rows": "00000000000000000000000000000011.0.8065592399399446",
+          "sql": "00000000000000000000000000000010.0.4950873070946852",
+          "turns": "00000000000000000000000000000006.0.10308426850997598"
+        },
+        "id": "1f19f57a-d918-6718-8009-66dfe8fdf36a",
+        "ts": "2026-08-24T01:03:54.816280+00:00",
+        "updated_channels": [
+          "branch:to:record",
+          "columns",
+          "rows"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000008.0.4703249837960197",
+            "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+            "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+            "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975",
+            "columns": "00000000000000000000000000000005.0.3006505945539353",
+            "db_path": "00000000000000000000000000000008.0.4703249837960197",
+            "question": "00000000000000000000000000000008.0.4703249837960197",
+            "rows": "00000000000000000000000000000005.0.3006505945539353",
+            "sql": "00000000000000000000000000000009.0.8310051807270975",
+            "turns": "00000000000000000000000000000006.0.10308426850997598"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.391243245830285"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000010.0.4950873070946852"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000008.0.4703249837960197"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000005.0.3006505945539353"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d918-6718-8009-66dfe8fdf36a",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 9
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d917-693a-8008-db2a6f8a5ed0",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "turns",
+          "task_id": "b845bd02-47f6-c8e4-109e-a78b7031907a",
+          "value": [
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "columns": [
+            "product",
+            "revenue"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "Which product earned the most revenue?",
+          "rows": [
+            [
+              "doohickey",
+              13800.0
+            ]
+          ],
+          "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            },
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.4703249837960197",
+          "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+          "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+          "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+          "branch:to:review": "00000000000000000000000000000010.0.4950873070946852",
+          "columns": "00000000000000000000000000000011.0.8065592399399446",
+          "db_path": "00000000000000000000000000000008.0.4703249837960197",
+          "question": "00000000000000000000000000000008.0.4703249837960197",
+          "rows": "00000000000000000000000000000011.0.8065592399399446",
+          "sql": "00000000000000000000000000000010.0.4950873070946852",
+          "turns": "00000000000000000000000000000012.0.4672898963702349"
+        },
+        "id": "1f19f57a-d918-6d8a-800a-b8674f06877e",
+        "ts": "2026-08-24T01:03:54.816445+00:00",
+        "updated_channels": [
+          "turns"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000008.0.4703249837960197",
+            "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+            "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+            "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975",
+            "columns": "00000000000000000000000000000005.0.3006505945539353",
+            "db_path": "00000000000000000000000000000008.0.4703249837960197",
+            "question": "00000000000000000000000000000008.0.4703249837960197",
+            "rows": "00000000000000000000000000000005.0.3006505945539353",
+            "sql": "00000000000000000000000000000009.0.8310051807270975",
+            "turns": "00000000000000000000000000000006.0.10308426850997598"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.391243245830285"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000010.0.4950873070946852"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000008.0.4703249837960197"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000011.0.8065592399399446"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d918-6d8a-800a-b8674f06877e",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 10
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d918-6718-8009-66dfe8fdf36a",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "__start__": {
+            "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+            "question": "How many orders shipped late?"
+          },
+          "columns": [
+            "product",
+            "revenue"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "Which product earned the most revenue?",
+          "rows": [
+            [
+              "doohickey",
+              13800.0
+            ]
+          ],
+          "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            },
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000013.0.9707406313603846",
+          "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+          "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+          "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+          "branch:to:review": "00000000000000000000000000000010.0.4950873070946852",
+          "columns": "00000000000000000000000000000011.0.8065592399399446",
+          "db_path": "00000000000000000000000000000008.0.4703249837960197",
+          "question": "00000000000000000000000000000008.0.4703249837960197",
+          "rows": "00000000000000000000000000000011.0.8065592399399446",
+          "sql": "00000000000000000000000000000010.0.4950873070946852",
+          "turns": "00000000000000000000000000000012.0.4672898963702349"
+        },
+        "id": "1f19f57a-d91b-6102-800b-5d5f4fdf28ff",
+        "ts": "2026-08-24T01:03:54.817353+00:00",
+        "updated_channels": [
+          "__start__"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000008.0.4703249837960197",
+            "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+            "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+            "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975",
+            "columns": "00000000000000000000000000000005.0.3006505945539353",
+            "db_path": "00000000000000000000000000000008.0.4703249837960197",
+            "question": "00000000000000000000000000000008.0.4703249837960197",
+            "rows": "00000000000000000000000000000005.0.3006505945539353",
+            "sql": "00000000000000000000000000000009.0.8310051807270975",
+            "turns": "00000000000000000000000000000006.0.10308426850997598"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.391243245830285"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000010.0.4950873070946852"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000008.0.4703249837960197"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000011.0.8065592399399446"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d91b-6102-800b-5d5f4fdf28ff",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "input",
+        "step": 11
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d918-6d8a-800a-b8674f06877e",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "question",
+          "task_id": "9cd7c0f0-e163-95f6-7c58-18286b3d616f",
+          "value": "How many orders shipped late?"
+        },
+        {
+          "channel": "db_path",
+          "task_id": "9cd7c0f0-e163-95f6-7c58-18286b3d616f",
+          "value": "<repo>/scenarios/sql-question-report/_run/sales.db"
+        },
+        {
+          "channel": "branch:to:plan",
+          "task_id": "9cd7c0f0-e163-95f6-7c58-18286b3d616f",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:plan": null,
+          "columns": [
+            "product",
+            "revenue"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "How many orders shipped late?",
+          "rows": [
+            [
+              "doohickey",
+              13800.0
+            ]
+          ],
+          "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            },
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.86994962353195",
+          "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+          "branch:to:plan": "00000000000000000000000000000014.0.86994962353195",
+          "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+          "branch:to:review": "00000000000000000000000000000010.0.4950873070946852",
+          "columns": "00000000000000000000000000000011.0.8065592399399446",
+          "db_path": "00000000000000000000000000000014.0.86994962353195",
+          "question": "00000000000000000000000000000014.0.86994962353195",
+          "rows": "00000000000000000000000000000011.0.8065592399399446",
+          "sql": "00000000000000000000000000000010.0.4950873070946852",
+          "turns": "00000000000000000000000000000012.0.4672898963702349"
+        },
+        "id": "1f19f57a-d91b-6ada-800c-d6062285c213",
+        "ts": "2026-08-24T01:03:54.817600+00:00",
+        "updated_channels": [
+          "branch:to:plan",
+          "db_path",
+          "question"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000008.0.4703249837960197",
+            "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+            "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+            "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975",
+            "columns": "00000000000000000000000000000005.0.3006505945539353",
+            "db_path": "00000000000000000000000000000008.0.4703249837960197",
+            "question": "00000000000000000000000000000008.0.4703249837960197",
+            "rows": "00000000000000000000000000000005.0.3006505945539353",
+            "sql": "00000000000000000000000000000009.0.8310051807270975",
+            "turns": "00000000000000000000000000000006.0.10308426850997598"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.9707406313603846"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000010.0.4950873070946852"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000008.0.4703249837960197"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000011.0.8065592399399446"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d91b-6ada-800c-d6062285c213",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 12
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d91b-6102-800b-5d5f4fdf28ff",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "sql",
+          "task_id": "3c62e918-216a-e498-7038-be7906f20630",
+          "value": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days"
+        },
+        {
+          "channel": "branch:to:review",
+          "task_id": "3c62e918-216a-e498-7038-be7906f20630",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:review": null,
+          "columns": [
+            "product",
+            "revenue"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "How many orders shipped late?",
+          "rows": [
+            [
+              "doohickey",
+              13800.0
+            ]
+          ],
+          "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            },
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.86994962353195",
+          "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+          "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+          "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+          "branch:to:review": "00000000000000000000000000000015.0.5708541286363152",
+          "columns": "00000000000000000000000000000011.0.8065592399399446",
+          "db_path": "00000000000000000000000000000014.0.86994962353195",
+          "question": "00000000000000000000000000000014.0.86994962353195",
+          "rows": "00000000000000000000000000000011.0.8065592399399446",
+          "sql": "00000000000000000000000000000015.0.5708541286363152",
+          "turns": "00000000000000000000000000000012.0.4672898963702349"
+        },
+        "id": "1f19f57a-d91c-6228-800d-df9e3682bc3d",
+        "ts": "2026-08-24T01:03:54.817792+00:00",
+        "updated_channels": [
+          "branch:to:review",
+          "sql"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000008.0.4703249837960197",
+            "branch:to:execute": "00000000000000000000000000000005.0.3006505945539353",
+            "branch:to:plan": "00000000000000000000000000000009.0.8310051807270975",
+            "branch:to:record": "00000000000000000000000000000006.0.10308426850997598",
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975",
+            "columns": "00000000000000000000000000000005.0.3006505945539353",
+            "db_path": "00000000000000000000000000000008.0.4703249837960197",
+            "question": "00000000000000000000000000000008.0.4703249837960197",
+            "rows": "00000000000000000000000000000005.0.3006505945539353",
+            "sql": "00000000000000000000000000000009.0.8310051807270975",
+            "turns": "00000000000000000000000000000006.0.10308426850997598"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.9707406313603846"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000010.0.4950873070946852"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000014.0.86994962353195"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000011.0.8065592399399446"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000009.0.8310051807270975"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d91c-6228-800d-df9e3682bc3d",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 13
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d91b-6ada-800c-d6062285c213",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "__resume__",
+          "task_id": "00000000-0000-0000-0000-000000000000",
+          "value": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days"
+        },
+        {
+          "channel": "__resume__",
+          "task_id": "804b335a-2c43-14f5-643d-f804e405aab7",
+          "value": [
+            "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days"
+          ]
+        },
+        {
+          "channel": "__interrupt__",
+          "task_id": "804b335a-2c43-14f5-643d-f804e405aab7",
+          "value": [
+            {
+              "id": "ae5ebbef822311ce21c2e25eb88802a6",
+              "value": {
+                "draft_sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days",
+                "question": "How many orders shipped late?"
+              }
+            }
+          ]
+        },
+        {
+          "channel": "sql",
+          "task_id": "804b335a-2c43-14f5-643d-f804e405aab7",
+          "value": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days"
+        },
+        {
+          "channel": "branch:to:execute",
+          "task_id": "804b335a-2c43-14f5-643d-f804e405aab7",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:execute": null,
+          "columns": [
+            "product",
+            "revenue"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "How many orders shipped late?",
+          "rows": [
+            [
+              "doohickey",
+              13800.0
+            ]
+          ],
+          "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            },
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.86994962353195",
+          "branch:to:execute": "00000000000000000000000000000016.0.07403293571007485",
+          "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+          "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+          "branch:to:review": "00000000000000000000000000000016.0.07403293571007485",
+          "columns": "00000000000000000000000000000011.0.8065592399399446",
+          "db_path": "00000000000000000000000000000014.0.86994962353195",
+          "question": "00000000000000000000000000000014.0.86994962353195",
+          "rows": "00000000000000000000000000000011.0.8065592399399446",
+          "sql": "00000000000000000000000000000016.0.07403293571007485",
+          "turns": "00000000000000000000000000000012.0.4672898963702349"
+        },
+        "id": "1f19f57a-d91f-616c-800e-5e2b87d0a669",
+        "ts": "2026-08-24T01:03:54.819000+00:00",
+        "updated_channels": [
+          "branch:to:execute",
+          "sql"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000014.0.86994962353195",
+            "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+            "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+            "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152",
+            "columns": "00000000000000000000000000000011.0.8065592399399446",
+            "db_path": "00000000000000000000000000000014.0.86994962353195",
+            "question": "00000000000000000000000000000014.0.86994962353195",
+            "rows": "00000000000000000000000000000011.0.8065592399399446",
+            "sql": "00000000000000000000000000000015.0.5708541286363152",
+            "turns": "00000000000000000000000000000012.0.4672898963702349"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.9707406313603846"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000010.0.4950873070946852"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000014.0.86994962353195"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000011.0.8065592399399446"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d91f-616c-800e-5e2b87d0a669",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 14
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d91c-6228-800d-df9e3682bc3d",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "columns",
+          "task_id": "df0e98c2-fdc1-eff7-95ad-685a9421e050",
+          "value": [
+            "late_orders"
+          ]
+        },
+        {
+          "channel": "rows",
+          "task_id": "df0e98c2-fdc1-eff7-95ad-685a9421e050",
+          "value": [
+            [
+              4
+            ]
+          ]
+        },
+        {
+          "channel": "branch:to:record",
+          "task_id": "df0e98c2-fdc1-eff7-95ad-685a9421e050",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:record": null,
+          "columns": [
+            "late_orders"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "How many orders shipped late?",
+          "rows": [
+            [
+              4
+            ]
+          ],
+          "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            },
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.86994962353195",
+          "branch:to:execute": "00000000000000000000000000000017.0.04470529833553272",
+          "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+          "branch:to:record": "00000000000000000000000000000017.0.04470529833553272",
+          "branch:to:review": "00000000000000000000000000000016.0.07403293571007485",
+          "columns": "00000000000000000000000000000017.0.04470529833553272",
+          "db_path": "00000000000000000000000000000014.0.86994962353195",
+          "question": "00000000000000000000000000000014.0.86994962353195",
+          "rows": "00000000000000000000000000000017.0.04470529833553272",
+          "sql": "00000000000000000000000000000016.0.07403293571007485",
+          "turns": "00000000000000000000000000000012.0.4672898963702349"
+        },
+        "id": "1f19f57a-d91f-6d4c-800f-06c23c958614",
+        "ts": "2026-08-24T01:03:54.819306+00:00",
+        "updated_channels": [
+          "branch:to:record",
+          "columns",
+          "rows"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000014.0.86994962353195",
+            "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+            "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+            "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152",
+            "columns": "00000000000000000000000000000011.0.8065592399399446",
+            "db_path": "00000000000000000000000000000014.0.86994962353195",
+            "question": "00000000000000000000000000000014.0.86994962353195",
+            "rows": "00000000000000000000000000000011.0.8065592399399446",
+            "sql": "00000000000000000000000000000015.0.5708541286363152",
+            "turns": "00000000000000000000000000000012.0.4672898963702349"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.9707406313603846"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000016.0.07403293571007485"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000014.0.86994962353195"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000011.0.8065592399399446"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d91f-6d4c-800f-06c23c958614",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 15
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d91f-616c-800e-5e2b87d0a669",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "turns",
+          "task_id": "1599a18c-b38e-9b9c-7934-3a874bad2787",
+          "value": [
+            {
+              "columns": [
+                "late_orders"
+              ],
+              "question": "How many orders shipped late?",
+              "rows": [
+                [
+                  4
+                ]
+              ],
+              "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "columns": [
+            "late_orders"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "How many orders shipped late?",
+          "rows": [
+            [
+              4
+            ]
+          ],
+          "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            },
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            },
+            {
+              "columns": [
+                "late_orders"
+              ],
+              "question": "How many orders shipped late?",
+              "rows": [
+                [
+                  4
+                ]
+              ],
+              "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.86994962353195",
+          "branch:to:execute": "00000000000000000000000000000017.0.04470529833553272",
+          "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+          "branch:to:record": "00000000000000000000000000000018.0.6192583538289086",
+          "branch:to:review": "00000000000000000000000000000016.0.07403293571007485",
+          "columns": "00000000000000000000000000000017.0.04470529833553272",
+          "db_path": "00000000000000000000000000000014.0.86994962353195",
+          "question": "00000000000000000000000000000014.0.86994962353195",
+          "rows": "00000000000000000000000000000017.0.04470529833553272",
+          "sql": "00000000000000000000000000000016.0.07403293571007485",
+          "turns": "00000000000000000000000000000018.0.6192583538289086"
+        },
+        "id": "1f19f57a-d920-6396-8010-ad54554302f2",
+        "ts": "2026-08-24T01:03:54.819467+00:00",
+        "updated_channels": [
+          "turns"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000014.0.86994962353195",
+            "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+            "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+            "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152",
+            "columns": "00000000000000000000000000000011.0.8065592399399446",
+            "db_path": "00000000000000000000000000000014.0.86994962353195",
+            "question": "00000000000000000000000000000014.0.86994962353195",
+            "rows": "00000000000000000000000000000011.0.8065592399399446",
+            "sql": "00000000000000000000000000000015.0.5708541286363152",
+            "turns": "00000000000000000000000000000012.0.4672898963702349"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.9707406313603846"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000016.0.07403293571007485"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000014.0.86994962353195"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000017.0.04470529833553272"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d920-6396-8010-ad54554302f2",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 16
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d91f-6d4c-800f-06c23c958614",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "__start__": {
+            "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+            "question": "__report__"
+          },
+          "columns": [
+            "late_orders"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "How many orders shipped late?",
+          "rows": [
+            [
+              4
+            ]
+          ],
+          "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            },
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            },
+            {
+              "columns": [
+                "late_orders"
+              ],
+              "question": "How many orders shipped late?",
+              "rows": [
+                [
+                  4
+                ]
+              ],
+              "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000019.0.16550586525744582",
+          "branch:to:execute": "00000000000000000000000000000017.0.04470529833553272",
+          "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+          "branch:to:record": "00000000000000000000000000000018.0.6192583538289086",
+          "branch:to:review": "00000000000000000000000000000016.0.07403293571007485",
+          "columns": "00000000000000000000000000000017.0.04470529833553272",
+          "db_path": "00000000000000000000000000000014.0.86994962353195",
+          "question": "00000000000000000000000000000014.0.86994962353195",
+          "rows": "00000000000000000000000000000017.0.04470529833553272",
+          "sql": "00000000000000000000000000000016.0.07403293571007485",
+          "turns": "00000000000000000000000000000018.0.6192583538289086"
+        },
+        "id": "1f19f57a-d921-6fca-8011-04384aaaadea",
+        "ts": "2026-08-24T01:03:54.820189+00:00",
+        "updated_channels": [
+          "__start__"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000014.0.86994962353195",
+            "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+            "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+            "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152",
+            "columns": "00000000000000000000000000000011.0.8065592399399446",
+            "db_path": "00000000000000000000000000000014.0.86994962353195",
+            "question": "00000000000000000000000000000014.0.86994962353195",
+            "rows": "00000000000000000000000000000011.0.8065592399399446",
+            "sql": "00000000000000000000000000000015.0.5708541286363152",
+            "turns": "00000000000000000000000000000012.0.4672898963702349"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.9707406313603846"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000016.0.07403293571007485"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000014.0.86994962353195"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000017.0.04470529833553272"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d921-6fca-8011-04384aaaadea",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "input",
+        "step": 17
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d920-6396-8010-ad54554302f2",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "question",
+          "task_id": "bc9fc893-de20-2bb7-d540-1c5a672d424d",
+          "value": "__report__"
+        },
+        {
+          "channel": "db_path",
+          "task_id": "bc9fc893-de20-2bb7-d540-1c5a672d424d",
+          "value": "<repo>/scenarios/sql-question-report/_run/sales.db"
+        },
+        {
+          "channel": "branch:to:report",
+          "task_id": "bc9fc893-de20-2bb7-d540-1c5a672d424d",
+          "value": null
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "branch:to:report": null,
+          "columns": [
+            "late_orders"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "__report__",
+          "rows": [
+            [
+              4
+            ]
+          ],
+          "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            },
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            },
+            {
+              "columns": [
+                "late_orders"
+              ],
+              "question": "How many orders shipped late?",
+              "rows": [
+                [
+                  4
+                ]
+              ],
+              "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000020.0.7732500030757462",
+          "branch:to:execute": "00000000000000000000000000000017.0.04470529833553272",
+          "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+          "branch:to:record": "00000000000000000000000000000018.0.6192583538289086",
+          "branch:to:report": "00000000000000000000000000000020.0.7732500030757462",
+          "branch:to:review": "00000000000000000000000000000016.0.07403293571007485",
+          "columns": "00000000000000000000000000000017.0.04470529833553272",
+          "db_path": "00000000000000000000000000000020.0.7732500030757462",
+          "question": "00000000000000000000000000000020.0.7732500030757462",
+          "rows": "00000000000000000000000000000017.0.04470529833553272",
+          "sql": "00000000000000000000000000000016.0.07403293571007485",
+          "turns": "00000000000000000000000000000018.0.6192583538289086"
+        },
+        "id": "1f19f57a-d922-68b2-8012-218d97bd7d6a",
+        "ts": "2026-08-24T01:03:54.820418+00:00",
+        "updated_channels": [
+          "branch:to:report",
+          "db_path",
+          "question"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000014.0.86994962353195",
+            "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+            "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+            "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152",
+            "columns": "00000000000000000000000000000011.0.8065592399399446",
+            "db_path": "00000000000000000000000000000014.0.86994962353195",
+            "question": "00000000000000000000000000000014.0.86994962353195",
+            "rows": "00000000000000000000000000000011.0.8065592399399446",
+            "sql": "00000000000000000000000000000015.0.5708541286363152",
+            "turns": "00000000000000000000000000000012.0.4672898963702349"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000019.0.16550586525744582"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000016.0.07403293571007485"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000014.0.86994962353195"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000017.0.04470529833553272"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d922-68b2-8012-218d97bd7d6a",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 18
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d921-6fca-8011-04384aaaadea",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": [
+        {
+          "channel": "report",
+          "task_id": "1da31889-c5f6-d0e6-9be2-aae72e661f33",
+          "value": "==============================================================\nSALES QUESTION REPORT\n==============================================================\n\n[1] What were total sales by region in 2024?\n\n    | SELECT region, ROUND(SUM(amount), 2) AS total\n    | FROM orders WHERE order_date LIKE '2024%'\n    | GROUP BY region ORDER BY total DESC\n\n    region  total  \n    ---------------\n    west    10900.0\n    east    7750.0 \n    north   6740.0 \n\n[2] Which product earned the most revenue?\n\n    | SELECT product, ROUND(SUM(amount), 2) AS revenue\n    | FROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1\n\n    product    revenue\n    ------------------\n    doohickey  13800.0\n\n[3] How many orders shipped late?\n\n    | SELECT COUNT(*) AS late_orders\n    | FROM orders WHERE ship_days > promised_days\n\n    late_orders\n    -----------\n    4          \n\n==============================================================\n3 question(s) answered."
+        }
+      ]
+    },
+    {
+      "checkpoint": {
+        "channel_values": {
+          "columns": [
+            "late_orders"
+          ],
+          "db_path": "<repo>/scenarios/sql-question-report/_run/sales.db",
+          "question": "__report__",
+          "report": "==============================================================\nSALES QUESTION REPORT\n==============================================================\n\n[1] What were total sales by region in 2024?\n\n    | SELECT region, ROUND(SUM(amount), 2) AS total\n    | FROM orders WHERE order_date LIKE '2024%'\n    | GROUP BY region ORDER BY total DESC\n\n    region  total  \n    ---------------\n    west    10900.0\n    east    7750.0 \n    north   6740.0 \n\n[2] Which product earned the most revenue?\n\n    | SELECT product, ROUND(SUM(amount), 2) AS revenue\n    | FROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1\n\n    product    revenue\n    ------------------\n    doohickey  13800.0\n\n[3] How many orders shipped late?\n\n    | SELECT COUNT(*) AS late_orders\n    | FROM orders WHERE ship_days > promised_days\n\n    late_orders\n    -----------\n    4          \n\n==============================================================\n3 question(s) answered.",
+          "rows": [
+            [
+              4
+            ]
+          ],
+          "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days",
+          "turns": [
+            {
+              "columns": [
+                "region",
+                "total"
+              ],
+              "question": "What were total sales by region in 2024?",
+              "rows": [
+                [
+                  "west",
+                  10900.0
+                ],
+                [
+                  "east",
+                  7750.0
+                ],
+                [
+                  "north",
+                  6740.0
+                ]
+              ],
+              "sql": "SELECT region, ROUND(SUM(amount), 2) AS total\nFROM orders WHERE order_date LIKE '2024%'\nGROUP BY region ORDER BY total DESC"
+            },
+            {
+              "columns": [
+                "product",
+                "revenue"
+              ],
+              "question": "Which product earned the most revenue?",
+              "rows": [
+                [
+                  "doohickey",
+                  13800.0
+                ]
+              ],
+              "sql": "SELECT product, ROUND(SUM(amount), 2) AS revenue\nFROM orders GROUP BY product ORDER BY revenue DESC, product ASC LIMIT 1"
+            },
+            {
+              "columns": [
+                "late_orders"
+              ],
+              "question": "How many orders shipped late?",
+              "rows": [
+                [
+                  4
+                ]
+              ],
+              "sql": "SELECT COUNT(*) AS late_orders\nFROM orders WHERE ship_days > promised_days"
+            }
+          ]
+        },
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000020.0.7732500030757462",
+          "branch:to:execute": "00000000000000000000000000000017.0.04470529833553272",
+          "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+          "branch:to:record": "00000000000000000000000000000018.0.6192583538289086",
+          "branch:to:report": "00000000000000000000000000000021.0.9447403264195646",
+          "branch:to:review": "00000000000000000000000000000016.0.07403293571007485",
+          "columns": "00000000000000000000000000000017.0.04470529833553272",
+          "db_path": "00000000000000000000000000000020.0.7732500030757462",
+          "question": "00000000000000000000000000000020.0.7732500030757462",
+          "report": "00000000000000000000000000000021.0.9447403264195646",
+          "rows": "00000000000000000000000000000017.0.04470529833553272",
+          "sql": "00000000000000000000000000000016.0.07403293571007485",
+          "turns": "00000000000000000000000000000018.0.6192583538289086"
+        },
+        "id": "1f19f57a-d923-60be-8013-2af999da3d04",
+        "ts": "2026-08-24T01:03:54.820623+00:00",
+        "updated_channels": [
+          "report"
+        ],
+        "v": 4,
+        "versions_seen": {
+          "__input__": {},
+          "__interrupt__": {
+            "__start__": "00000000000000000000000000000014.0.86994962353195",
+            "branch:to:execute": "00000000000000000000000000000011.0.8065592399399446",
+            "branch:to:plan": "00000000000000000000000000000015.0.5708541286363152",
+            "branch:to:record": "00000000000000000000000000000012.0.4672898963702349",
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152",
+            "columns": "00000000000000000000000000000011.0.8065592399399446",
+            "db_path": "00000000000000000000000000000014.0.86994962353195",
+            "question": "00000000000000000000000000000014.0.86994962353195",
+            "rows": "00000000000000000000000000000011.0.8065592399399446",
+            "sql": "00000000000000000000000000000015.0.5708541286363152",
+            "turns": "00000000000000000000000000000012.0.4672898963702349"
+          },
+          "__start__": {
+            "__start__": "00000000000000000000000000000019.0.16550586525744582"
+          },
+          "execute": {
+            "branch:to:execute": "00000000000000000000000000000016.0.07403293571007485"
+          },
+          "plan": {
+            "branch:to:plan": "00000000000000000000000000000014.0.86994962353195"
+          },
+          "record": {
+            "branch:to:record": "00000000000000000000000000000017.0.04470529833553272"
+          },
+          "report": {
+            "branch:to:report": "00000000000000000000000000000020.0.7732500030757462"
+          },
+          "review": {
+            "branch:to:review": "00000000000000000000000000000015.0.5708541286363152"
+          }
+        }
+      },
+      "config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d923-60be-8013-2af999da3d04",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "metadata": {
+        "parents": {},
+        "source": "loop",
+        "step": 19
+      },
+      "parent_config": {
+        "configurable": {
+          "checkpoint_id": "1f19f57a-d922-68b2-8012-218d97bd7d6a",
+          "checkpoint_ns": "",
+          "thread_id": "analyst-session-1"
+        }
+      },
+      "pending_writes": []
+    }
+  ],
+  "order": "oldest first",
+  "saver": "langgraph.checkpoint.sqlite.SqliteSaver",
+  "source_db": "_run/dag-checkpoints.db",
+  "thread_id": "analyst-session-1",
+  "variant": "dag"
+}

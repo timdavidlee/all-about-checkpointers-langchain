@@ -1,0 +1,87 @@
+
+──────────────────────────────────────────────────────────────
+ACT 1 — SESSION 1, cold start, one turn, then exit
+──────────────────────────────────────────────────────────────
+  pid      48576
+  db       _run/session.db
+  thread   migration-notes
+  restored nothing — cold thread, no checkpoint to read
+  invoking "drafted the migration plan"
+  now      1 turn(s), 3 checkpoints, last id ...c7972b10
+           1. drafted the migration plan
+  process exits — nothing survives but the file
+
+──────────────────────────────────────────────────────────────
+ACT 1 — SESSION 2, new process, same thread, continues
+──────────────────────────────────────────────────────────────
+  pid      48582
+  db       _run/session.db
+  thread   migration-notes
+  restored 1 turn(s), 3 checkpoints, last id ...c7972b10
+           1. drafted the migration plan
+  invoking "reviewed it with the platform team"
+  now      2 turn(s), 6 checkpoints, last id ...95b656ab
+           1. drafted the migration plan
+           2. reviewed it with the platform team
+  process exits — nothing survives but the file
+
+──────────────────────────────────────────────────────────────
+ACT 1 — CONTROL, new process, same file, different thread
+──────────────────────────────────────────────────────────────
+  pid      48583
+  db       _run/session.db
+  thread   someone-elses-notes
+  restored nothing — cold thread, no checkpoint to read
+  invoking "unrelated work"
+  now      1 turn(s), 3 checkpoints, last id ...af96f904
+           1. unrelated work
+  process exits — nothing survives but the file
+
+──────────────────────────────────────────────────────────────
+ACT 1 — WHAT IS IN THE FILE
+──────────────────────────────────────────────────────────────
+  migration-notes          6 checkpoints
+  someone-elses-notes      3 checkpoints
+                           28.0 KB on disk
+
+  One file, two threads, no interference. Restoring a session is reading
+  the last checkpoint for a thread id — there is no session object anywhere.
+
+──────────────────────────────────────────────────────────────
+ACT 2 — serialized handoff, session 1 writes to sqlite
+──────────────────────────────────────────────────────────────
+  pid      48584
+  db       _run/session.db
+  thread   handoff-notes
+  restored nothing — cold thread, no checkpoint to read
+  invoking "drafted the migration plan"
+  now      1 turn(s), 3 checkpoints, last id ...cf215b71
+           1. drafted the migration plan
+  process exits — nothing survives but the file
+
+──────────────────────────────────────────────────────────────
+ACT 2 — export the checkpoint out of the database
+──────────────────────────────────────────────────────────────
+  source   _run/session.db (thread handoff-notes)
+  exported _run/checkpoint.msgpack
+  view     _run/checkpoint.json
+  id       ...cf215b71
+  channels log, message, turns
+  size     957 B msgpack
+           1,194 B if wrapped in JSON with base64 (+25%)
+
+──────────────────────────────────────────────────────────────
+ACT 2 — load it into an empty InMemorySaver and continue
+──────────────────────────────────────────────────────────────
+  pid      48586
+  saver    InMemorySaver, constructed empty — no sqlite file opened
+  cold     get_state -> nothing
+  loaded   _run/checkpoint.msgpack
+           id ...cf215b71
+  warm     get_state -> 1 turn(s)
+           1. drafted the migration plan
+  invoking "reviewed it with the platform team"
+  now      2 turn(s)
+           1. drafted the migration plan
+           2. reviewed it with the platform team
+  process exits — this saver was memory only, turn 2 is gone with it

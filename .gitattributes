@@ -1,0 +1,14 @@
+# Sample output. Committed as reference material, not read as source.
+#
+# -diff                    git prints "Binary files differ" instead of the blob.
+#                          Keeps `git diff` and `git log -p` readable.
+# -merge                   binary merge. No conflict markers spliced into JSON.
+#                          Resolve by picking a side and re-running the producer.
+# linguist-generated=true  GitHub collapses the diff in PR view, drops the file
+#                          from language stats.
+#
+# Path-agnostic: any `samples/` directory, any depth.
+**/samples/**  -diff -merge linguist-generated=true
+
+# ...except the folder's own prose. Not generated, and worth reviewing.
+**/samples/*.md  diff merge linguist-generated=false

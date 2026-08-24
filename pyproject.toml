@@ -1,0 +1,43 @@
+# Dependency manifest, not a package. Nothing here is built or published —
+# `[tool.uv] package = false` says so explicitly. Exists so every snippet and
+# scenario runs against pinned, reproducible versions (uv.lock).
+
+[project]
+name = "all-about-checkpointers-langchain"
+version = "0"
+description = "Docs and runnable snippets on LangChain / LangGraph checkpointing."
+requires-python = ">=3.14"
+dependencies = [
+    "langgraph>=1.2.11",
+    "langchain>=1.3.16",
+    "langgraph-checkpoint-sqlite>=3.1.1",
+    "ormsgpack>=1.12.2",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["ruff>=0.14"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+# Snippets are read as prose. Keep the rules that catch real defects and the
+# ones that keep files uniform; skip the ones that would force abstraction.
+select = [
+    "E",    # pycodestyle
+    "F",    # pyflakes
+    "I",    # import sorting
+    "UP",   # pyupgrade
+    "B",    # bugbear
+    "SIM",  # simplify
+    "RUF",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Scenarios put the repo root on sys.path before importing shared fixtures.
+# Imports cannot precede that, and that is the point of the line.
+"scenarios/**" = ["E402"]
