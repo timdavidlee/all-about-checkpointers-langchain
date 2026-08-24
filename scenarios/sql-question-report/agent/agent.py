@@ -22,6 +22,7 @@ from langchain_core.messages import AIMessage, ToolMessage
 from langchain_core.tools import tool
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import clock
 import db
 from scripted_model import ScriptedSQLModel
 
@@ -40,12 +41,29 @@ def run_sql(sql: str) -> str:
     return f"{header}\n{body}"
 
 
+@tool
+def get_time() -> dict:
+    """Look up the current date, time, and time zone."""
+    # Returns a dict, not a string. LangChain `json.dumps` any non-str tool
+    # return before it becomes `ToolMessage.content` — so what reaches the
+    # checkpoint is the *text* of the JSON. The DAG variant holds the same
+    # response as a live dict in a channel. Grep the two samples for `"dst"`:
+    # here it is inside a string, there it is a msgpack map key.
+    return clock.now()
+
+
 def build_agent(checkpointer):
     return create_agent(
         ScriptedSQLModel(),
-        tools=[run_sql],
-        system_prompt="Answer questions about the orders table using run_sql.",
+        tools=[run_sql, get_time],
+        system_prompt=(
+            "Answer questions about the orders table using run_sql. "
+            "Use get_time for the current date or time zone."
+        ),
         middleware=[
+            # `get_time` is absent from interrupt_on, so it runs unapproved —
+            # the same short path the DAG variant takes by routing around
+            # `review`. Fewer supersteps, fewer checkpoints for that turn.
             HumanInTheLoopMiddleware(
                 interrupt_on={
                     "run_sql": {"allowed_decisions": ["approve", "edit"]}
@@ -63,24 +81,29 @@ def format_report(messages) -> str:
     to be recovered by pairing tool calls with their results — the shape the
     checkpointer actually persisted.
     """
-    calls: dict[str, str] = {}
-    turns: list[tuple[str, str]] = []
+    calls: dict[str, tuple[str, dict]] = {}
+    turns: list[tuple[str, dict, str]] = []
     for msg in messages:
         if isinstance(msg, AIMessage):
             for call in msg.tool_calls:
-                calls[call["id"]] = call["args"]["sql"]
+                calls[call["id"]] = (call["name"], call["args"])
         elif isinstance(msg, ToolMessage) and msg.tool_call_id in calls:
-            turns.append((calls[msg.tool_call_id], str(msg.content)))
+            name, args = calls[msg.tool_call_id]
+            turns.append((name, args, str(msg.content)))
 
     questions = [m.content for m in messages if m.type == "human"]
 
     out = ["=" * 62, "SALES QUESTION REPORT", "=" * 62, ""]
-    for i, (sql, result) in enumerate(turns):
+    for i, (name, args, result) in enumerate(turns):
         out.append(f"[{i + 1}] {questions[i] if i < len(questions) else '?'}")
         out.append("")
-        for line in sql.splitlines():
+        invocation = args["sql"] if name == "run_sql" else f"{name}()"
+        for line in invocation.splitlines():
             out.append(f"    | {line}")
         out.append("")
+        # `result` is a str either way. The JSON turn has to be re-parsed to get
+        # its types back — the DAG variant never lost them. Printed raw here so
+        # the loss is visible rather than papered over.
         for line in result.splitlines():
             out.append(f"    {line}")
         out.append("")

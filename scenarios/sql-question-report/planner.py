@@ -18,6 +18,19 @@ Needs `langchain-anthropic` and an API key. Left out of the default path so both
 run with no setup.
 """
 
+# Not every question is a SQL question. A clock lookup goes to `clock.py`
+# instead — a second tool returning JSON rather than rows. Phrases are specific
+# on purpose: `growth_check.py` pushes probe questions through the same router
+# and must not trip it.
+CLOCK_KEYWORDS = ("today's date", "time zone", "timezone", "what time")
+
+
+def is_clock_question(question: str) -> bool:
+    """True when the question wants the clock, not the orders table."""
+    lowered = question.lower()
+    return any(k in lowered for k in CLOCK_KEYWORDS)
+
+
 SCHEMA = (
     "orders(id, region, product, amount, order_date, ship_days, promised_days)"
 )

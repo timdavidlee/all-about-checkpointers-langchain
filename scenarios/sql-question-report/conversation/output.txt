@@ -53,18 +53,18 @@ C. slot DAG — resolves by merging over a `focus` channel
 
 cost of three turns
    variant               T3 correct  ckpts  serialized   per turn
-   A stateless DAG               no     18     42.2 KB    14.1 KB
+   A stateless DAG               no     18     42.5 KB    14.2 KB
    B transcript agent           yes     15     41.6 KB    13.9 KB
-   C slot DAG                   yes     18     36.4 KB    12.1 KB
+   C slot DAG                   yes     18     36.5 KB    12.2 KB
    A carries the review gate — two extra supersteps per turn. Its byte count
    is not comparable; its answer is the point.
 
 same conversation, extended by cycling the follow-ups
    turns    B total    B/turn    C total    C/turn   ratio
-       3    41.6 KB   13.8 KB    36.5 KB   12.2 KB    1.1x
-       6   137.3 KB   22.9 KB    88.2 KB   14.7 KB    1.6x
-      12   489.2 KB   40.8 KB   225.7 KB   18.8 KB    2.2x
-      24     1.8 MB   76.4 KB   635.5 KB   26.5 KB    2.9x
+       3    41.6 KB   13.9 KB    36.4 KB   12.1 KB    1.1x
+       6   137.4 KB   22.9 KB    88.3 KB   14.7 KB    1.6x
+      12   489.2 KB   40.8 KB   225.5 KB   18.8 KB    2.2x
+      24     1.8 MB   76.4 KB   635.2 KB   26.5 KB    2.9x
    Both climb. Every checkpoint rewrites whatever channel accumulates, so turn
    N pays for turns 1..N again — B rewrites the whole transcript, C rewrites
    `digest`, one small row per turn. Cap `digest` at the last few and C goes

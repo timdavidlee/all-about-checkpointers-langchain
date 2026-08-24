@@ -9,7 +9,11 @@ Watch four things in the output:
      that point — kill the process here and the resume still works.
   3. Question 2 is resumed with EDITED SQL. The checkpoint records what ran, not
      what was drafted.
-  4. The report is a graph turn like any other, and the checkpoint history
+  4. Turn 4 asks the clock instead of the database. Different tool, different
+     data shape, no approval gate — it routes around `review` entirely and
+     writes a shorter checkpoint run. Its JSON response lands in a channel as a
+     dict, types intact.
+  5. The report is a graph turn like any other, and the checkpoint history
      underneath it is replayable.
 """
 
@@ -36,6 +40,7 @@ QUESTIONS = [
     "What were total sales by region in 2024?",
     "Which product earned the most revenue?",
     "How many orders shipped late?",
+    "What's today's date and time zone?",
 ]
 
 # Human edits question 2's SQL at the approval gate: adds a tie-breaker so the
@@ -71,6 +76,17 @@ def main() -> None:
         result = graph.invoke(
             {"question": question, "db_path": data_path}, config
         )
+
+        # Clock turns finish in one invoke. No interrupt to resume from — the
+        # router sent them to `clock`, which has an edge straight to END.
+        if "__interrupt__" not in result:
+            turn = result["turns"][-1]
+            print("  no approval gate — the lookup takes no arguments")
+            print(f"  JSON response, {len(turn['payload'])} keys, held as a dict:")
+            for key in ("timezone", "datetime", "dst", "dst_from", "unixtime"):
+                value = result["clock"][key]
+                print(f"      {key:<12} {value!s:<34} {type(value).__name__}")
+            continue
 
         pause = result["__interrupt__"][0].value
         print("  paused at review gate, draft SQL:")

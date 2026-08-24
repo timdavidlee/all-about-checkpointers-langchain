@@ -50,8 +50,9 @@ false` keeps it that way.
 
 - `scenarios/` — end-to-end situations. Crash and resume, interrupt and approve,
   fork a thread. One directory each. See [scenarios/README.md](scenarios/README.md).
-- `snippets/` — one file per concept, runnable with no args. Not created yet.
-- `notes/` — prose on mechanism, with real captured output. Not created yet.
+- `snippets/` — one file per concept, runnable with no args.
+- `notes/` — prose on mechanism, with real captured output. See
+  [notes/README.md](notes/README.md).
 - `samples/` — dumped checkpoint payloads. One such directory beside whatever
   produced them, not a shared bucket. Tracked but not diffed: root
   `.gitattributes` marks anything under `samples/` generated, so git reports
@@ -67,19 +68,56 @@ why.
 - [`scenarios/sql-question-report`](scenarios/sql-question-report/) — analyst asks
   questions in English, approves or edits each generated query, gets a formatted
   report. Built twice — explicit `StateGraph` and LangChain v1 `create_agent` —
-  on the same checkpointer and thread, to contrast what each persists. Includes a
+  on the same checkpointer and thread, to contrast what each persists. A JSON
+  tool alongside the SQL one shows the same response stored as a typed dict in
+  one variant and as serialized text in the other. Includes a
   50k-row growth probe ("top 100" and "top 10,000" differ by three orders of
   magnitude in stored bytes) and a third build that resolves follow-up questions
   from a five-key slot channel rather than a message list.
 
-- [`scenarios/resume-after-restart`](scenarios/resume-after-restart/) — one turn,
-  process exits, a new process continues the thread. Two restore paths: share the
+- [`scenarios/resume-after-restart`](scenarios/resume-after-restart/) — a
+  question, rows back, process exits. A new process asks "which of those was
+  lowest?" and answers it from restored state. Two restore paths: share the
   sqlite file, or serialize the checkpoint and `put` it into an empty
   `InMemorySaver`. A checkpoint written by one saver resumes under another.
 
 **Snippets**
 
-Nothing yet.
+- [`snippets/delta_channel_growth.py`](snippets/delta_channel_growth.py) — same
+  rows held, `operator.add` versus `DeltaChannel`. 27x bytes apart at 16 turns.
+- [`snippets/trimming_vs_checkpoint_bytes.py`](snippets/trimming_vs_checkpoint_bytes.py)
+  — one agent, three context strategies. Call-time trimming leaves stored bytes
+  untouched; summarization that rewrites `messages` moves them, forward only.
+- [`snippets/resume_from_one_checkpoint.py`](snippets/resume_from_one_checkpoint.py)
+  — restore a thread from the latest checkpoint alone, then again with one field
+  removed each time. Three outcomes: loud failure, no effect, silent data loss.
+- [`snippets/pending_writes_on_resume.py`](snippets/pending_writes_on_resume.py)
+  — a paused superstep's finished tasks live in `checkpoint_writes`. Drop them
+  and a non-idempotent node runs twice, invisibly.
+
+**Notes**
+
+- [`notes/checkpoint-anatomy.md`](notes/checkpoint-anatomy.md) — every field of a
+  checkpoint tuple, key by key. Three layers, seven payload keys, five metadata
+  keys, the reserved channel names.
+- [`notes/checkpoint-growth.md`](notes/checkpoint-growth.md) — what a checkpoint
+  costs, what drives it, seven levers in order of leverage.
+- [`notes/checkpoints-vs-agentcore-memory.md`](notes/checkpoints-vs-agentcore-memory.md)
+  — checkpoint versus AWS AgentCore Memory. Why neither substitutes for the
+  other, semantic/summary/user-preference/episodic mapped to their LangGraph
+  counterparts, and the `langgraph-checkpoint-aws` gotchas.
+- [`notes/context-trimming-and-checkpoints.md`](notes/context-trimming-and-checkpoints.md)
+  — how trimming and summarization reach the checkpointer, and when they do not.
+  Three placements, two outcomes, measured on one agent.
+- [`notes/deepagents-summarization.md`](notes/deepagents-summarization.md) —
+  how deepagents 0.7.8 handles chat and long multi-turn compaction. Four
+  eviction layers, thresholds, and the design call that keeps `messages` intact
+  — so compaction cuts prompt tokens but not checkpoint bytes.
+- [`notes/delta-channel.md`](notes/delta-channel.md) — `DeltaChannel`, beta.
+  Mechanism, ownership, measured savings, the pruning hazard.
+- [`notes/resume-minimums.md`](notes/resume-minimums.md) — minimum durable record
+  to continue a thread. Which fields, when pending writes matter, what each
+  durability mode costs.
 
 ## Conventions
 

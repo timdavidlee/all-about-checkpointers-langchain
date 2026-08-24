@@ -3,13 +3,20 @@
 Checkpoint payloads from a real run of this scenario. Reference material — read
 them, do not diff them.
 
-- `dag-thread-checkpoints.json` — 21 checkpoints, ~99 KB. Typed state: `question`,
-  `sql`, `columns`, `rows`, accumulated `turns`.
-- `agent-thread-checkpoints.json` — 21 checkpoints, ~127 KB. A message
-  transcript. Same three questions, same answers, 28% more bytes.
+- `dag-thread-checkpoints.json` — 24 checkpoints, ~126 KB. Typed state:
+  `question`, `sql`, `columns`, `rows`, `clock`, accumulated `turns`.
+- `agent-thread-checkpoints.json` — 28 checkpoints, ~194 KB. A message
+  transcript. Same four questions, same answers, 54% more bytes.
 
-Same thread ID (`analyst-session-1`), same saver, same checkpoint count. The
-size gap is the scenario's whole argument, in stored bytes.
+Same thread ID (`analyst-session-1`), same saver. The size gap is the scenario's
+whole argument, in stored bytes.
+
+Two greps make the divergence concrete:
+
+- `"rows"` — a channel in the DAG dump, absent from the agent dump. The agent's
+  row data is pipe-delimited text inside `ToolMessage.content`.
+- `dst_from` — a map key in the DAG dump (`clock` channel, `turns[3].payload`),
+  a substring of a JSON string literal in the agent dump.
 
 ## Regenerate
 

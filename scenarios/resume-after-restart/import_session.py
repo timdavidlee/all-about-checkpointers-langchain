@@ -1,6 +1,6 @@
 """Start with an empty checkpointer, load a serialized checkpoint, continue.
 
-    python import_session.py "<message>"
+    python import_session.py "<question>"
 
 The other restore path. `session.py` reopens the same sqlite file — shared
 storage, and the saver finds the thread already there. This process never opens
@@ -22,11 +22,12 @@ import sys
 from pathlib import Path
 
 import ormsgpack
+from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from session import build_graph
+from session import build_graph, print_restored, print_result
 
 BLOB_PATH = HERE / "_run" / "checkpoint.msgpack"
 
@@ -36,7 +37,7 @@ def decode(saver, blob: dict) -> object:
 
 
 def main() -> None:
-    message = sys.argv[1]
+    question = sys.argv[1]
     envelope = ormsgpack.unpackb(BLOB_PATH.read_bytes())
 
     saver = InMemorySaver()
@@ -74,14 +75,14 @@ def main() -> None:
 
     warm = graph.get_state(config)
     print(f"  warm     get_state -> {warm.values.get('turns', 0)} turn(s)")
-    for i, line in enumerate(warm.values.get("log", []), 1):
-        print(f"           {i}. {line}")
+    print_restored(warm.values)
 
-    print(f'  invoking "{message}"')
-    result = graph.invoke({"message": message}, config)
-    print(f"  now      {result['turns']} turn(s)")
-    for i, line in enumerate(result["log"], 1):
-        print(f"           {i}. {line}")
+    # The pronoun in this question names nothing in the process. It resolves
+    # against rows that arrived as bytes.
+    print(f'  asking   "{question}"')
+    result = graph.invoke({"messages": [HumanMessage(question)]}, config)
+    print_result(result)
+    print(f"  now      {result['turns']} turn(s), {len(result['messages'])} messages")
 
     print("  process exits — this saver was memory only, turn 2 is gone with it")
 

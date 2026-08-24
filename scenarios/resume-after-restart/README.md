@@ -1,10 +1,16 @@
 # resume-after-restart
 
-One turn. Process exits. New process picks the thread up and continues.
+A question, rows back, process exits. New process asks a follow-up about those
+rows and answers it.
 
 The smallest thing a checkpointer does, isolated. No interrupts, no approval
-gate, no tools — a single node that appends to a log and increments a counter.
-Everything interesting happens between the two processes.
+gate, no tools — one node that answers and counts. Everything interesting
+happens between the two processes.
+
+The follow-up is the load-bearing part. `which of those was lowest?` names
+nothing on its own. Its subject is four rows produced by an earlier process that
+no longer exists. Resolve it and the state came back; the answer is not reachable
+any other way.
 
 ## Run
 
@@ -24,23 +30,53 @@ entirely.
 ## What happens
 
 ```
-SESSION 1 — cold start, one turn, then exit
-  pid      42270
+SESSION 1 — cold start, one question, rows back, then exit
+  pid      75917
+  thread   q3-shipments
   restored nothing — cold thread, no checkpoint to read
-  invoking "drafted the migration plan"
-  now      1 turn(s), 3 checkpoints, last id ...502628e3
+  asking   "how many orders shipped by region last quarter?"
+  answered "1,253 orders across 4 regions: west 412, northeast 356, south 298, midwest 187."
+  rows     west 412, northeast 356, south 298, midwest 187   (4 rows in state)
+  now      1 turn(s), 2 messages, 3 checkpoints, last id ...509bc9e9
 
-SESSION 2 — new process, same thread, continues
-  pid      42271
-  restored 1 turn(s), 3 checkpoints, last id ...502628e3
-           1. drafted the migration plan
-  invoking "reviewed it with the platform team"
-  now      2 turn(s), 6 checkpoints, last id ...dbf25404
+SESSION 2 — new process, same thread, follow-up
+  pid      75918
+  restored 1 turn(s), 3 checkpoints, last id ...509bc9e9
+           human  how many orders shipped by region last quarter?
+           ai     1,253 orders across 4 regions: west 412, northeast 356, south 298, midwest 187.
+           rows   west 412, northeast 356, south 298, midwest 187
+  asking   "which of those was lowest?"
+  answered "midwest, 187 orders — 15% of the 1,253."
+  rows     west 412, northeast 356, south 298, midwest 187   (4 rows in state)
+  now      2 turn(s), 4 messages, 6 checkpoints, last id ...d6104307
 ```
 
 Different pid. Same checkpoint id — session 2 opens on exactly the one session 1
 signed off with. The two processes share a sqlite path and a thread id, nothing
-else.
+else. `midwest` and `187` were never in session 2's inputs.
+
+Watch the two `rows` lines. Session 1 prints the result set it built. Session 2
+prints the same four rows before it has computed anything — an overwrite channel
+the follow-up never wrote, so what shows there is what came off disk.
+
+## Two channels, two jobs
+
+```python
+class State(TypedDict, total=False):
+    messages: Annotated[list[AnyMessage], add_messages]
+    rows: list[list]
+    turns: int
+```
+
+`messages` is the transcript — a reducer channel, so session 2 appends to what
+session 1 left. `rows` is the result set held apart from the prose that
+described it, on a plain overwrite channel: a new lookup replaces it, a follow-up
+leaves it alone.
+
+Splitting them is deliberate. The transcript carries the numbers too, inside an
+AIMessage, as English. A follow-up that has to re-parse its own earlier sentence
+is answering from a rendering, not from data. Keeping the rows structured is what
+lets the second turn compute `min` instead of read prose.
 
 ## What restores, and when
 
@@ -54,14 +90,14 @@ That is the restore. A straight read of the last checkpoint for that thread. No
 session object is reconstructed, because none ever existed — `get_state` returns
 the channel values as they were written.
 
-`record` then increments a counter it never received as input:
+`answer` then reads rows it never received as input:
 
 ```python
-return {"log": [state["message"]], "turns": state.get("turns", 0) + 1}
+text, rows = respond(question, state.get("rows", []))
 ```
 
-Same code both sessions. Session 1 sees no `turns` and defaults to 0; session 2
-sees 1. The difference came off disk.
+Same code both sessions. Session 1 sees no `rows` and runs the lookup; session 2
+sees four and resolves the pronoun against them. The difference came off disk.
 
 The graph itself is rebuilt from scratch in each process. Graph is code, state is
 data — only the second is persisted, and nothing in the file describes the nodes.
@@ -71,31 +107,41 @@ whether they still make sense is on you.
 ## Three checkpoints per turn
 
 ```
-step -1  input  next=('__start__',)  turns=None
-step  0  loop   next=('record',)     turns=None
-step  1  loop   next=()              turns=1
-step  2  input  next=('__start__',)  turns=1      <- session 2 starts here
-step  3  loop   next=('record',)     turns=1
-step  4  loop   next=()              turns=2
+step -1  input  next=('__start__',)  msgs=0  rows=0  turns=None
+step  0  loop   next=('answer',)     msgs=1  rows=0  turns=None
+step  1  loop   next=()              msgs=2  rows=4  turns=1
+step  2  input  next=('__start__',)  msgs=2  rows=4  turns=1   <- session 2 starts here
+step  3  loop   next=('answer',)     msgs=3  rows=4  turns=1
+step  4  loop   next=()              msgs=4  rows=4  turns=2
 ```
 
 One `invoke` writes three: the input, the superstep before the node runs, the
 superstep after. Session 2 does not append to step 1 — it reads it, then writes
 steps 2 through 4 with step 1 as parent. The series is a chain, not a log.
 
+Step 2 is worth a look. The follow-up question is already in `messages` and the
+rows are already beside it, before the node has run at all. The reducer merged
+the new input into restored state; that merge is the restore doing its work.
+
 ## The control
 
-A third process, same file, different thread id, restores nothing:
+A third process, same file, same follow-up, different thread id:
 
 ```
-  migration-notes          6 checkpoints
-  someone-elses-notes      3 checkpoints
-                            28.0 KB on disk
+  asking   "which of those was lowest?"
+  answered "No earlier result on this thread. Nothing for the pronoun to name."
 ```
 
-Both threads live in one file with no interference. Restoring a session is
-reading the last checkpoint for a thread id. That is the entire mechanism —
-"session" is not a thing the library models.
+```
+  q3-shipments             6 checkpoints
+  someone-elses-thread     3 checkpoints
+                            36.0 KB on disk
+```
+
+Same question, same code, same database file. One thread answers it, one cannot.
+Both live in one file with no interference. Restoring a session is reading the
+last checkpoint for a thread id. That is the entire mechanism — "session" is not
+a thing the library models.
 
 ## The other restore path
 
@@ -106,21 +152,21 @@ Act 2 moves the checkpoint itself. `export_checkpoint.py` pulls the latest tuple
 and re-serializes it with the saver's own serde:
 
 ```
-  source   _run/session.db (thread handoff-notes)
+  source   _run/session.db (thread handoff-shipments)
   exported _run/checkpoint.msgpack
-  id       ...7e844f87
-  channels log, message, turns
-  size     954 B msgpack
-           1,190 B if wrapped in JSON with base64 (+25%)
+  id       ...3b3fe650
+  channels messages, rows, turns
+  size     1,477 B msgpack
+           1,886 B if wrapped in JSON with base64 (+28%)
 ```
 
 The envelope, as a dict before packing:
 
 ```python
 {
-    "thread_id": "handoff-notes",
-    "checkpoint_id": "1f19f5e4-...-7e844f87",
-    "parent_checkpoint_id": "1f19f5e4-...-1b9c40a2",
+    "thread_id": "handoff-shipments",
+    "checkpoint_id": "1f19f64f-738c-6c34-8001-04953b3fe650",
+    "parent_checkpoint_id": "1f19f64f-738c-60fe-8000-7c35177e4edd",
     "checkpoint": {"type": "msgpack", "payload": b"\x87\xa1v\x04\xa2ts..."},
     "metadata": {"type": "msgpack", "payload": b"\x83\xa6source\xa4loop..."},
 }
@@ -135,7 +181,7 @@ So the envelope is msgpack as well, written with the same library. JSON was the
 obvious first choice and the wrong one — the payload is binary, so it would need
 base64, inflating the payload by a third and the file by a quarter to hold bytes
 that were already a fine wire format. `channel_values` rides inside the
-checkpoint, so one blob carries the whole state.
+checkpoint, so one blob carries the whole state: transcript, rows, counter.
 
 A committed copy of both forms is in [`samples/`](samples/) — the msgpack and a
 decoded JSON view of the same checkpoint, if you would rather read one than run
@@ -147,15 +193,18 @@ the scenario to produce it.
   saver    InMemorySaver, constructed empty — no sqlite file opened
   cold     get_state -> nothing
   loaded   _run/checkpoint.msgpack
-           id ...7e844f87
+           id ...3b3fe650
   warm     get_state -> 1 turn(s)
-           1. drafted the migration plan
-  invoking "reviewed it with the platform team"
-  now      2 turn(s)
+           human  how many orders shipped by region last quarter?
+           ai     1,253 orders across 4 regions: west 412, northeast 356, south 298, midwest 187.
+           rows   west 412, northeast 356, south 298, midwest 187
+  asking   "which of those was lowest?"
+  answered "midwest, 187 orders — 15% of the 1,253."
+  rows     west 412, northeast 356, south 298, midwest 187   (4 rows in state)
 ```
 
-Empty saver, cold read returns nothing, one `put` and the same graph resumes the
-thread. Two loads:
+Empty saver, cold read returns nothing, one `put` and the same graph answers the
+follow-up. The rows it took `min` over arrived as bytes.
 
 ```python
 written = saver.put(parent, checkpoint, metadata, checkpoint["channel_versions"])
@@ -175,6 +224,18 @@ not a thread — `get_state_history` in that process returns exactly one entry
 (step 1, `turns=1`), because that is all that was handed over. Carrying history
 means exporting `list()`, not `get_tuple()`.
 
+## The model is a stand-in
+
+`respond` is a dozen lines of Python, not an API call. Two branches: a question
+with no pronoun runs the lookup, a question with one answers from `rows`. The
+script handles the one follow-up this scenario asks — "lowest".
+
+Enough for what is being shown. Swap a real model in and the sentence gets parsed
+properly, but nothing about the restore changes: the model would still be handed
+a transcript and a result set that a dead process produced, and the checkpointer
+is what put them in its hands. Scripted keeps the run offline, deterministic, and
+re-runnable to the same numbers.
+
 ## What this does not show
 
 Clean exit. Session 1 finished its superstep and closed the connection before
@@ -183,15 +244,19 @@ pending writes, partial task results, what the resume replays rather than
 restores. Separate scenario; see the candidate list in
 [../README.md](../README.md).
 
+Growth. Four messages and four rows is not a context problem. What a transcript
+costs as it runs long, and what typed slots cost instead, is
+[`sql-question-report/`](../sql-question-report/).
+
 ## Files
 
-- `session.py` — one process, one session. Graph definition, restore, one turn.
-  Takes a thread id and a message.
+- `session.py` — one process, one session. Graph definition, the scripted
+  responder, restore, one turn. Takes a thread id and a question.
 - `export_checkpoint.py` — latest checkpoint for a thread, re-serialized to a
   portable envelope, plus a decoded JSON view. Takes an optional destination
   directory; defaults to `_run/`.
-- `import_session.py` — empty `InMemorySaver`, loads the envelope, continues.
-  Never opens the sqlite file.
+- `import_session.py` — empty `InMemorySaver`, loads the envelope, answers the
+  follow-up. Never opens the sqlite file.
 - `run.py` — spawns every session in both acts, then reports what the file holds.
 - `output.txt` — captured run.
 - `samples/` — one exported checkpoint, msgpack and decoded. Tracked, not

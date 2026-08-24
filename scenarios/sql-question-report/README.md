@@ -2,7 +2,8 @@
 
 Analyst asks questions in English. Graph drafts SQL. Human approves or edits the
 SQL. Query runs against SQLite. Accumulated answers come back as a formatted
-report.
+report. A fourth question asks the clock instead of the database — a second
+tool, returning JSON rather than rows.
 
 Built twice, same behavior, same checkpointer, same thread:
 
@@ -14,7 +15,9 @@ an explicit DAG give up on follow-up questions, and what does closing that gap
 cost? See below.
 
 Point of the pairing: identical user-visible behavior, materially different
-checkpoint contents. Run both, diff the two `output.txt`.
+checkpoint contents. Run both, diff the two `output.txt`. The one place the
+outputs diverge visibly is the JSON turn, and that divergence *is* the
+difference in what got stored.
 
 ## Run
 
@@ -74,9 +77,13 @@ checkpoint records what ran. The draft survives only in the older checkpoint.
 **Report as a read of accumulated state.** Nothing recomputes. The report is
 assembled from what the checkpointer already holds.
 
-**History is queryable.** 21 checkpoints per thread in both variants. Each has a
-step number, a source, and a next-node set — enough to replay or fork from any
-point.
+**Two tools, two data shapes.** Turn 4 calls a clock lookup shaped like an HTTP
+JSON API. No approval gate, no database. Where its response lands is the
+sharpest single contrast in the scenario — see below.
+
+**History is queryable.** 24 checkpoints on the DAG thread, 28 on the agent
+thread. Each has a step number, a source, and a next-node set — enough to replay
+or fork from any point.
 
 ## Where the two diverge
 
@@ -89,15 +96,73 @@ point.
 | Node names in history | `plan`, `review`, `execute`, `record`, `report`. | `model`, `tools`, `HumanInTheLoopMiddleware.after_model`. |
 | Rebuilding the report | Read the `turns` channel. | Pair `tool_calls` to `ToolMessage`s by id. |
 | Out-of-band data (the DB path) | A state channel. Checkpointed with everything else. | Module global. A tool signature only takes model-supplied args, so it never enters state. |
+| A JSON tool result | A `clock` channel holding a real dict. msgpack map. | `json.dumps`'d into `ToolMessage.content`. A string. |
+| Adding a second tool | Widen `Turn`, add a node, branch the formatter. | Add it to `tools=`. Everything is already a message. |
 
-Both write 21 checkpoints for the same three questions. Same count, different
-payloads — step boundaries fall in different places because the node graphs
-differ, not because one persists more eagerly.
+For the three SQL questions the counts match: 7 checkpoints per turn either way.
+Step boundaries fall in different places because the node graphs differ, not
+because one persists more eagerly. The clock turn breaks the tie — 3 checkpoints
+in the DAG, 7 in the agent, because the agent still round-trips the model after
+the tool returns. Totals: 24 and 28.
 
-Serialized, the DAG thread is 99 KB and the
-agent thread is 127 KB — 28% more bytes for identical answers, because the
-durable record is a transcript rather than a typed row. Both dumps are in
-[`samples/`](samples/).
+Serialized, the DAG thread is 126 KB and the agent thread is 194 KB — 54% more
+bytes for identical answers, because the durable record is a transcript rather
+than a typed row. Both dumps are in [`samples/`](samples/).
+
+## The JSON tool
+
+`clock.py` returns the payload shape `worldtimeapi.org/api/timezone/<zone>`
+returns — flat object, mixed scalar types, two nulls. Built from the system clock
+rather than fetched, so the scenario keeps its no-network promise. The docstring
+carries the two-line swap to a real `httpx.get`. Nothing downstream changes; the
+checkpointer sees the same dict either way.
+
+Both variants call it on the same question, through the same router
+(`planner.is_clock_question`). Neither gates it — nothing to approve, the call
+takes no arguments.
+
+The DAG variant returns it into a `clock` channel:
+
+```
+    abbreviation  PDT                                str
+    datetime      2026-08-23T20:12:28.518217-07:00   str
+    day_of_week   0                                  int
+    dst           True                               bool
+    dst_from      None                               NoneType
+    raw_offset    -28800                             int
+    timezone      America/Los_Angeles                str
+```
+
+Types survive the round trip. `dst` comes back a bool, `dst_from` a None,
+`raw_offset` a negative int. msgpack wrote a map and read a map.
+
+The agent variant calls the identical function from a `@tool`, and the checkpoint
+holds this:
+
+```
+    {"abbreviation": "PDT", "datetime": "2026-08-23T20:12:39.588812-07:00",
+     "day_of_week": 0, "day_of_year": 235, "dst": true, "dst_from": null, ...}
+```
+
+One string, 355 characters. LangChain `json.dumps` any non-str tool return on the
+way into `ToolMessage.content`, and content is where the message list keeps it.
+Nothing is corrupted — it re-parses fine — but the structure is text until
+something parses it, and `true` / `null` are JSON spellings, not Python values.
+
+Grep the two samples for `dst_from`: 12 hits in the DAG dump as a map key, 7 in
+the agent dump inside string literals.
+
+Cost of one lookup, measured on the thread:
+
+| | `dag/` | `agent/` |
+|---|---|---|
+| checkpoints added | 3 | 7 |
+| bytes added | 27 KB | 67 KB |
+
+Same 355 bytes of answer. The DAG pays for it in two channels (`clock`
+last-write-wins, `turns` accumulating) across three supersteps. The agent pays
+for it twice per message — the `ToolMessage` and the `AIMessage` that echoes it —
+across seven, and every later checkpoint rewrites both.
 
 Cost of the agent variant: the durable record is a transcript. Reconstructing
 "question 2 ran this SQL and got these rows" means re-parsing messages, and the
@@ -127,8 +192,8 @@ durable, and the aggregate returns four rows either way.
 ```
 B. one 50k table, the question decides the result size
    question                        rows  ckpts  serialized    ckpt db  bytes/row
-   which order was largest?           1      6      8.5 KB    32.0 KB      8,726
-   top 100 orders by amount         100      6     27.4 KB    56.0 KB        281
+   which order was largest?           1      6      8.5 KB    32.0 KB      8,698
+   top 100 orders by amount         100      6     27.5 KB    56.0 KB        282
    show me the top 10,000        10,000      6      1.9 MB     1.9 MB        198
    give me every order           50,000      6      9.4 MB     9.5 MB        198
 ```
@@ -226,9 +291,9 @@ B produces byte-identical SQL by replaying the message list instead.
 
 ```
    variant               T3 correct  ckpts  serialized   per turn
-   A stateless DAG               no     18     42.2 KB    14.1 KB
+   A stateless DAG               no     18     42.5 KB    14.2 KB
    B transcript agent           yes     15     41.6 KB    13.9 KB
-   C slot DAG                   yes     18     36.4 KB    12.1 KB
+   C slot DAG                   yes     18     36.5 KB    12.2 KB
 ```
 
 At three turns the two working variants are within 12% of each other. Nothing
@@ -236,10 +301,10 @@ here argues for either. Extend the conversation:
 
 ```
    turns    B total    B/turn    C total    C/turn   ratio
-       3    41.6 KB   13.8 KB    36.5 KB   12.2 KB    1.1x
-       6   137.3 KB   22.9 KB    88.2 KB   14.7 KB    1.6x
-      12   489.2 KB   40.8 KB   225.7 KB   18.8 KB    2.2x
-      24     1.8 MB   76.4 KB   635.5 KB   26.5 KB    2.9x
+       3    41.6 KB   13.9 KB    36.4 KB   12.1 KB    1.1x
+       6   137.4 KB   22.9 KB    88.3 KB   14.7 KB    1.6x
+      12   489.2 KB   40.8 KB   225.5 KB   18.8 KB    2.2x
+      24     1.8 MB   76.4 KB   635.2 KB   26.5 KB    2.9x
 ```
 
 Both climb, because a checkpoint stores full channel values and every superstep
@@ -273,7 +338,9 @@ conversation you expect, not per the framework.
 - `db.py` — seeds `orders`, runs read-only queries. Fixture, not the lesson.
   Ten curated rows by default; `n_orders=` pads with seeded synthetic rows.
 - `planner.py` — deterministic question→SQL table shared by both variants, plus
-  the swap-in for a real model.
+  the clock/SQL router and the swap-in for a real model.
+- `clock.py` — API-shaped JSON lookup. Second tool, second data shape. Local
+  stand-in for `worldtimeapi.org`; docstring carries the swap to a real request.
 - `dag/typed_state_graph.py`, `dag/run.py`, `dag/output.txt`
 - `agent/scripted_model.py`, `agent/agent.py`, `agent/run.py`, `agent/output.txt`
 - `dump_checkpoints.py` — serializes a thread's whole checkpoint series to

@@ -32,6 +32,14 @@ TURN 3  How many orders shipped late?
   final message: Answer: late_orders
 
 ──────────────────────────────────────────────────────────────
+TURN 4  What's today's date and time zone?
+──────────────────────────────────────────────────────────────
+  no approval gate — get_time is not in interrupt_on
+  tool result reached the checkpoint as str, 355 chars:
+      {"abbreviation": "PDT", "datetime": "2026-08-23T20:12:51.114398-07:00", ...
+  messages durable so far: 16
+
+──────────────────────────────────────────────────────────────
 REPORT
 ──────────────────────────────────────────────────────────────
 ==============================================================
@@ -65,21 +73,27 @@ SALES QUESTION REPORT
     late_orders
     4
 
+[4] What's today's date and time zone?
+
+    | get_time()
+
+    {"abbreviation": "PDT", "datetime": "2026-08-23T20:12:51.114398-07:00", "day_of_week": 0, "day_of_year": 235, "dst": true, "dst_from": null, "dst_offset": 3600, "dst_until": null, "raw_offset": -28800, "timezone": "America/Los_Angeles", "unixtime": 1787541171, "utc_datetime": "2026-08-24T03:12:51.114398+00:00", "utc_offset": "-07:00", "week_number": 34}
+
 ==============================================================
-3 question(s) answered.
+4 question(s) answered.
 
 ──────────────────────────────────────────────────────────────
 CHECKPOINT HISTORY (newest first)
 ──────────────────────────────────────────────────────────────
-  21 checkpoints on thread 'analyst-session-1'
-    step  19  loop    next=<end>      messages=12  id=800dd147
-    step  18  loop    next=HumanInTheLoopMiddleware.after_model messages=12  id=c4cbe419
-    step  17  loop    next=model      messages=11  id=3f295834
-    step  16  loop    next=tools      messages=10  id=76f3c565
-    step  15  loop    next=HumanInTheLoopMiddleware.after_model messages=10  id=c8cd2bcc
-    step  14  loop    next=model      messages=9  id=f1f679b7
-    step  13  input   next=__start__  messages=8  id=1458a5a9
-    step  12  loop    next=<end>      messages=8  id=cb632d4e
-    ... 13 older checkpoints not shown
+  28 checkpoints on thread 'analyst-session-1'
+    step  26  loop    next=<end>      messages=16  id=04281608
+    step  25  loop    next=HumanInTheLoopMiddleware.after_model messages=16  id=672657d5
+    step  24  loop    next=model      messages=15  id=c1aeb2b1
+    step  23  loop    next=tools      messages=14  id=ef209e94
+    step  22  loop    next=HumanInTheLoopMiddleware.after_model messages=14  id=21846cfb
+    step  21  loop    next=model      messages=13  id=94e69664
+    step  20  input   next=__start__  messages=12  id=34717e4c
+    step  19  loop    next=<end>      messages=12  id=ebac8022
+    ... 20 older checkpoints not shown
 
   checkpoints persisted at /Users/timlee/myrepos/all-about-checkpointers-langchain/scenarios/sql-question-report/_run/agent-checkpoints.db

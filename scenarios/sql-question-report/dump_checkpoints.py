@@ -12,12 +12,14 @@ Output lands in `samples/`, ordered oldest checkpoint first (`SqliteSaver.list`
 yields newest first; this reverses it so the file reads as a timeline).
 
 Watch three things in the printed summary:
-  1. Checkpoint count matches what the drivers report. Same 21 either way.
+  1. Checkpoint count matches what the drivers report. 24 DAG, 28 agent — the
+     three SQL turns cost 7 apiece either way; the clock turn costs 3 and 7.
   2. Bytes per checkpoint. The agent variant carries a growing message
      transcript, the DAG variant a typed `turns` list. Same behavior, very
      different payload size.
   3. Which channels each checkpoint touches. `updated_channels` is the write
      the superstep actually committed; `channel_values` is everything live.
+     Step 19 in the DAG dump is the clock turn: `clock,turns`, one superstep.
 
 Deps: langgraph, langgraph-checkpoint-sqlite. From the repo-root pyproject.
 """

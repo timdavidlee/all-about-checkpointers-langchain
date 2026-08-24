@@ -2,9 +2,14 @@
 
     python agent/run.py          # from scenarios/sql-question-report/
 
-Same three questions, same thread, same approval gate as dag/run.py. Read the
-two outputs side by side: identical SQL, identical report, very different
+Same four questions, same thread, same approval gate as dag/run.py. Read the
+two outputs side by side: identical SQL, identical answers, very different
 checkpoint contents.
+
+Turn 4 calls `get_time` instead of `run_sql` — a JSON tool, not a tabular one,
+and not in `interrupt_on`, so it runs unapproved in a single invoke. Its dict
+return is `json.dumps`'d on the way into `ToolMessage.content`. The checkpoint
+stores that text. The DAG variant stores the dict.
 """
 
 from __future__ import annotations
@@ -31,6 +36,7 @@ QUESTIONS = [
     "What were total sales by region in 2024?",
     "Which product earned the most revenue?",
     "How many orders shipped late?",
+    "What's today's date and time zone?",
 ]
 
 # Same edit as the DAG variant, expressed as an `edit` decision on the pending
@@ -67,6 +73,19 @@ def main() -> None:
         result = app.invoke(
             {"messages": [{"role": "user", "content": question}]}, config
         )
+
+        # `get_time` is not in interrupt_on, so this turn never pauses. One
+        # invoke, model -> tools -> model, done.
+        if "__interrupt__" not in result:
+            content = str(result["messages"][-2].content)
+            print("  no approval gate — get_time is not in interrupt_on")
+            print(
+                f"  tool result reached the checkpoint as {type(content).__name__}, "
+                f"{len(content)} chars:"
+            )
+            print(f"      {content[:72]}...")
+            print(f"  messages durable so far: {len(result['messages'])}")
+            continue
 
         request = result["__interrupt__"][0].value
         pending = request["action_requests"][0]

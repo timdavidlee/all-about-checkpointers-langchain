@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 
 import ormsgpack
+from langchain_core.messages import BaseMessage
 from langgraph.checkpoint.sqlite import SqliteSaver
 
 HERE = Path(__file__).resolve().parent
@@ -44,6 +45,18 @@ def encode(saver, obj) -> dict[str, object]:
     """Keep the tag next to the bytes. Raw bytes — msgpack has a binary type."""
     type_tag, payload = saver.serde.dumps_typed(obj)
     return {"type": type_tag, "payload": payload}
+
+
+def jsonable(obj: object) -> object:
+    """Last resort for values JSON will not take.
+
+    Messages get their real fields — the transcript is what the sample exists to
+    show, and `repr` would flatten it to one quoted line. Anything else falls
+    back to `repr`, which is lossy and fine: this view is for eyes.
+    """
+    if isinstance(obj, BaseMessage):
+        return obj.model_dump(exclude_none=True)
+    return repr(obj)
 
 
 def readable(saver, envelope: dict) -> dict:
@@ -88,7 +101,9 @@ def main() -> None:
     }
     blob_path.write_bytes(ormsgpack.packb(envelope))
     view_path.write_text(
-        json.dumps(readable(saver, envelope), indent=2, sort_keys=True, default=repr)
+        json.dumps(
+            readable(saver, envelope), indent=2, sort_keys=True, default=jsonable
+        )
         + "\n"
     )
 

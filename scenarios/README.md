@@ -11,13 +11,17 @@ several under load and shows what the checkpointer does when things go wrong.
 - [`sql-question-report/`](sql-question-report/) — human questions against SQL,
   approval gate on every query, formatted report. Built twice: explicit
   `StateGraph` and LangChain v1 `create_agent`. Same behavior, different
-  checkpoint payloads. Carries a 50k-row growth probe (table size does not move
-  the checkpointer, result size does) and a third build that holds a follow-up
-  conversation in typed slots instead of a transcript.
+  checkpoint payloads. A fourth question calls a JSON tool instead of the
+  database — the DAG keeps a dict, the agent keeps the `json.dumps` of it.
+  Carries a 50k-row growth probe (table size does not move the checkpointer,
+  result size does) and a third build that holds a follow-up conversation in
+  typed slots instead of a transcript.
 
-- [`resume-after-restart/`](resume-after-restart/) — one turn, process exits, a
-  new process continues the thread. Two ways: shared sqlite file, or the
-  checkpoint serialized to msgpack and loaded into an empty `InMemorySaver`.
+- [`resume-after-restart/`](resume-after-restart/) — a question, rows back,
+  process exits. A new process asks a follow-up about those rows and resolves it
+  against restored state; a control thread gets the same question and cannot.
+  Two restore paths: shared sqlite file, or the checkpoint serialized to msgpack
+  and loaded into an empty `InMemorySaver`.
 
 Candidates:
 

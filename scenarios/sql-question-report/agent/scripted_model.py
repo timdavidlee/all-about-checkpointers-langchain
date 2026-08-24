@@ -5,8 +5,12 @@ comparable checkpoint traces. A real model drops in unchanged — see
 ../planner.py for the swap.
 
 Two-beat script, driven by the tail of the message list:
-  - tail is a HumanMessage  -> AIMessage carrying a `run_sql` tool call
+  - tail is a HumanMessage  -> AIMessage carrying a tool call
   - tail is a ToolMessage   -> plain AIMessage, ends the turn
+
+Which tool comes from `planner.is_clock_question`, the same router the DAG
+variant branches on. Both variants pick identically, so the two checkpoint
+traces stay comparable.
 """
 
 from __future__ import annotations
@@ -20,7 +24,7 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from planner import plan_sql
+from planner import is_clock_question, plan_sql
 
 
 class ScriptedSQLModel(BaseChatModel):
@@ -39,16 +43,26 @@ class ScriptedSQLModel(BaseChatModel):
         if isinstance(tail, ToolMessage):
             reply = AIMessage(content=f"Answer: {tail.content}")
         else:
-            question = next(
-                (m.content for m in reversed(messages) if isinstance(m, HumanMessage)),
-                "",
+            question = str(
+                next(
+                    (
+                        m.content
+                        for m in reversed(messages)
+                        if isinstance(m, HumanMessage)
+                    ),
+                    "",
+                )
             )
+            if is_clock_question(question):
+                name, args = "get_time", {}
+            else:
+                name, args = "run_sql", {"sql": plan_sql(question)}
             reply = AIMessage(
                 content="",
                 tool_calls=[
                     {
-                        "name": "run_sql",
-                        "args": {"sql": plan_sql(str(question))},
+                        "name": name,
+                        "args": args,
                         "id": f"call_{len(messages)}",
                         "type": "tool_call",
                     }

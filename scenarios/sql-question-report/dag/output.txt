@@ -32,6 +32,17 @@ TURN 3  How many orders shipped late?
   executed, 1 row(s): [[4]]
 
 ──────────────────────────────────────────────────────────────
+TURN 4  What's today's date and time zone?
+──────────────────────────────────────────────────────────────
+  no approval gate — the lookup takes no arguments
+  JSON response, 14 keys, held as a dict:
+      timezone     America/Los_Angeles                str
+      datetime     2026-08-23T20:12:50.787711-07:00   str
+      dst          True                               bool
+      dst_from     None                               NoneType
+      unixtime     1787541170                         int
+
+──────────────────────────────────────────────────────────────
 REPORT TURN
 ──────────────────────────────────────────────────────────────
 ==============================================================
@@ -68,21 +79,40 @@ SALES QUESTION REPORT
     -----------
     4          
 
+[4] What's today's date and time zone?
+
+    | get_time()
+
+    abbreviation  PDT                                str
+    datetime      2026-08-23T20:12:50.787711-07:00   str
+    day_of_week   0                                  int
+    day_of_year   235                                int
+    dst           True                               bool
+    dst_from      None                               NoneType
+    dst_offset    3600                               int
+    dst_until     None                               NoneType
+    raw_offset    -28800                             int
+    timezone      America/Los_Angeles                str
+    unixtime      1787541170                         int
+    utc_datetime  2026-08-24T03:12:50.787711+00:00   str
+    utc_offset    -07:00                             str
+    week_number   34                                 int
+
 ==============================================================
-3 question(s) answered.
+4 question(s) answered.
 
 ──────────────────────────────────────────────────────────────
 CHECKPOINT HISTORY (newest first)
 ──────────────────────────────────────────────────────────────
-  21 checkpoints on thread 'analyst-session-1'
-    step  19  loop    next=<end>    turns=3  id=cd577070
-    step  18  loop    next=report   turns=3  id=cdee4265
-    step  17  input   next=__start__ turns=3  id=11a2f2c2
-    step  16  loop    next=<end>    turns=3  id=435701e1
-    step  15  loop    next=record   turns=2  id=8dae1ce1
-    step  14  loop    next=execute  turns=2  id=b978841b
-    step  13  loop    next=review   turns=2  id=ac46aeb8
-    step  12  loop    next=plan     turns=2  id=14d8e0ea
-    ... 13 older checkpoints not shown
+  24 checkpoints on thread 'analyst-session-1'
+    step  22  loop    next=<end>    turns=4  id=3c070668
+    step  21  loop    next=report   turns=4  id=bf1f5677
+    step  20  input   next=__start__ turns=4  id=e65ccba1
+    step  19  loop    next=<end>    turns=4  id=b79b50a3
+    step  18  loop    next=clock    turns=3  id=9a678f2d
+    step  17  input   next=__start__ turns=3  id=450b7a5f
+    step  16  loop    next=<end>    turns=3  id=2de05006
+    step  15  loop    next=record   turns=2  id=5fb9ae12
+    ... 16 older checkpoints not shown
 
   checkpoints persisted at /Users/timlee/myrepos/all-about-checkpointers-langchain/scenarios/sql-question-report/_run/dag-checkpoints.db

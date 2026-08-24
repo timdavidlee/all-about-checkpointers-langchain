@@ -1,87 +1,94 @@
 
 ──────────────────────────────────────────────────────────────
-ACT 1 — SESSION 1, cold start, one turn, then exit
+ACT 1 — SESSION 1, cold start, one question, rows back, then exit
 ──────────────────────────────────────────────────────────────
-  pid      48576
+  pid      75917
   db       _run/session.db
-  thread   migration-notes
+  thread   q3-shipments
   restored nothing — cold thread, no checkpoint to read
-  invoking "drafted the migration plan"
-  now      1 turn(s), 3 checkpoints, last id ...c7972b10
-           1. drafted the migration plan
+  asking   "how many orders shipped by region last quarter?"
+  answered "1,253 orders across 4 regions: west 412, northeast 356, south 298, midwest 187."
+  rows     west 412, northeast 356, south 298, midwest 187   (4 rows in state)
+  now      1 turn(s), 2 messages, 3 checkpoints, last id ...509bc9e9
   process exits — nothing survives but the file
 
 ──────────────────────────────────────────────────────────────
-ACT 1 — SESSION 2, new process, same thread, continues
+ACT 1 — SESSION 2, new process, same thread, follow-up
 ──────────────────────────────────────────────────────────────
-  pid      48582
+  pid      75918
   db       _run/session.db
-  thread   migration-notes
-  restored 1 turn(s), 3 checkpoints, last id ...c7972b10
-           1. drafted the migration plan
-  invoking "reviewed it with the platform team"
-  now      2 turn(s), 6 checkpoints, last id ...95b656ab
-           1. drafted the migration plan
-           2. reviewed it with the platform team
+  thread   q3-shipments
+  restored 1 turn(s), 3 checkpoints, last id ...509bc9e9
+           human  how many orders shipped by region last quarter?
+           ai     1,253 orders across 4 regions: west 412, northeast 356, south 298, midwest 187.
+           rows   west 412, northeast 356, south 298, midwest 187
+  asking   "which of those was lowest?"
+  answered "midwest, 187 orders — 15% of the 1,253."
+  rows     west 412, northeast 356, south 298, midwest 187   (4 rows in state)
+  now      2 turn(s), 4 messages, 6 checkpoints, last id ...d6104307
   process exits — nothing survives but the file
 
 ──────────────────────────────────────────────────────────────
-ACT 1 — CONTROL, new process, same file, different thread
+ACT 1 — CONTROL, new process, same file, same follow-up, cold thread
 ──────────────────────────────────────────────────────────────
-  pid      48583
+  pid      75919
   db       _run/session.db
-  thread   someone-elses-notes
+  thread   someone-elses-thread
   restored nothing — cold thread, no checkpoint to read
-  invoking "unrelated work"
-  now      1 turn(s), 3 checkpoints, last id ...af96f904
-           1. unrelated work
+  asking   "which of those was lowest?"
+  answered "No earlier result on this thread. Nothing for the pronoun to name."
+  now      1 turn(s), 2 messages, 3 checkpoints, last id ...711699d6
   process exits — nothing survives but the file
 
 ──────────────────────────────────────────────────────────────
 ACT 1 — WHAT IS IN THE FILE
 ──────────────────────────────────────────────────────────────
-  migration-notes          6 checkpoints
-  someone-elses-notes      3 checkpoints
-                           28.0 KB on disk
+  q3-shipments             6 checkpoints
+  someone-elses-thread     3 checkpoints
+                           36.0 KB on disk
 
-  One file, two threads, no interference. Restoring a session is reading
-  the last checkpoint for a thread id — there is no session object anywhere.
+  Same question, same code, two threads. One resolves the pronoun, one
+  cannot. Restoring a session is reading the last checkpoint for a thread
+  id — there is no session object anywhere.
 
 ──────────────────────────────────────────────────────────────
 ACT 2 — serialized handoff, session 1 writes to sqlite
 ──────────────────────────────────────────────────────────────
-  pid      48584
+  pid      75920
   db       _run/session.db
-  thread   handoff-notes
+  thread   handoff-shipments
   restored nothing — cold thread, no checkpoint to read
-  invoking "drafted the migration plan"
-  now      1 turn(s), 3 checkpoints, last id ...cf215b71
-           1. drafted the migration plan
+  asking   "how many orders shipped by region last quarter?"
+  answered "1,253 orders across 4 regions: west 412, northeast 356, south 298, midwest 187."
+  rows     west 412, northeast 356, south 298, midwest 187   (4 rows in state)
+  now      1 turn(s), 2 messages, 3 checkpoints, last id ...3b3fe650
   process exits — nothing survives but the file
 
 ──────────────────────────────────────────────────────────────
 ACT 2 — export the checkpoint out of the database
 ──────────────────────────────────────────────────────────────
-  source   _run/session.db (thread handoff-notes)
+  source   _run/session.db (thread handoff-shipments)
   exported _run/checkpoint.msgpack
   view     _run/checkpoint.json
-  id       ...cf215b71
-  channels log, message, turns
-  size     957 B msgpack
-           1,194 B if wrapped in JSON with base64 (+25%)
+  id       ...3b3fe650
+  channels messages, rows, turns
+  size     1,477 B msgpack
+           1,886 B if wrapped in JSON with base64 (+28%)
 
 ──────────────────────────────────────────────────────────────
-ACT 2 — load it into an empty InMemorySaver and continue
+ACT 2 — load it into an empty InMemorySaver and ask the follow-up
 ──────────────────────────────────────────────────────────────
-  pid      48586
+  pid      75927
   saver    InMemorySaver, constructed empty — no sqlite file opened
   cold     get_state -> nothing
   loaded   _run/checkpoint.msgpack
-           id ...cf215b71
+           id ...3b3fe650
   warm     get_state -> 1 turn(s)
-           1. drafted the migration plan
-  invoking "reviewed it with the platform team"
-  now      2 turn(s)
-           1. drafted the migration plan
-           2. reviewed it with the platform team
+           human  how many orders shipped by region last quarter?
+           ai     1,253 orders across 4 regions: west 412, northeast 356, south 298, midwest 187.
+           rows   west 412, northeast 356, south 298, midwest 187
+  asking   "which of those was lowest?"
+  answered "midwest, 187 orders — 15% of the 1,253."
+  rows     west 412, northeast 356, south 298, midwest 187   (4 rows in state)
+  now      2 turn(s), 4 messages
   process exits — this saver was memory only, turn 2 is gone with it
